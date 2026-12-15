@@ -1,0 +1,202 @@
+/**
+ * VoiceDictation design tokens (light & dark themes).
+ *
+ * Semantic palette mapping from docs/local-reference/original-color-tokens.md & original-visual-spec.md §1.2:
+ *   --vd-bg-1            <- --v11_color_bg_1
+ *   --vd-bg-2            <- --v11_color_bg_2
+ *   --vd-bg-3            <- --v11_color_bg_3
+ *   --vd-bg-4            <- --v11_color_bg_4
+ *   --vd-bg-tab          <- --v11_color_bg_tab
+ *   --vd-bg-focus        <- --v11_color_bg_focus
+ *   --vd-divider-1       <- --v11_color_divider_1
+ *   --vd-divider-2       <- --v11_color_divider_2
+ *   --vd-divider-focus   <- --v11_color_divider_focus
+ *   --vd-hover           <- --v11_color_hover
+ *   --vd-label-1         <- --v11_color_label_1
+ *   --vd-label-2         <- --v11_color_label_2
+ *   --vd-label-chat      <- --v11_color_label_chat
+ *   --vd-brand-accent    <- --v11_color_main_1 (danger/error red in original)
+ *   --vd-brand-ink       <- --v11_color_main_2 (primary ink)
+ *   --vd-mask            <- --v11_color_mask
+ *   --vd-text-0          <- --v11_color_text_0
+ *   --vd-text-1          <- --v11_color_text_1
+ *   --vd-text-2          <- --v11_color_text_2
+ *   --vd-text-3          <- --v11_color_text_3
+ *   --vd-text-4          <- --v11_color_text_4
+ *   --vd-text-5          <- --v11_color_text_5
+ *   --vd-text-6          <- --v11_color_text_6
+ *   --vd-text-white      <- --v11_color_text_white
+ *   --vd-text-link       <- --v11_color_text_link
+ *   --vd-text-focus      <- --v11_color_text_focus
+ *   --vd-text-opposite   <- --v11_color_text_opposit
+ *   --vd-toast           <- --v11_color_toast
+ */
+
+:root,
+:root[data-theme='light'] {
+  color-scheme: light;
+
+  /* Base palette (light) */
+  --vd-bg-1: #ffffff;
+  --vd-bg-2: #ffffff;
+  --vd-bg-3: #ffffff;
+  --vd-bg-4: #ffffff;
+  --vd-bg-tab: #f5f6f7;
+  --vd-bg-focus: rgba(26, 117, 255, 0.09);
+  --vd-divider-1: #eeeff0;
+  --vd-divider-2: #e4e7f3;
+  --vd-divider-focus: rgba(26, 117, 255, 0.3);
+  --vd-hover: rgba(155, 165, 175, 0.12);
+  --vd-label-1: #f4f5f7;
+  --vd-label-2: #f4f5f7;
+  --vd-label-chat: rgba(244, 245, 247, 0.8);
+  --vd-brand-accent: #ff3650;
+  --vd-brand-ink: #17181a;
+  --vd-mask: rgba(9, 11, 15, 0.4);
+  --vd-text-0: #17181a;
+  --vd-text-1: #2a2b2e;
+  --vd-text-2: #626469;
+  --vd-text-3: #939599;
+  --vd-text-4: #a8aaad;
+  --vd-text-5: #d6d6d9;
+  --vd-text-6: #ff3650;
+  --vd-text-white: #ffffff;
+  --vd-text-link: #4c7bd9;
+  --vd-text-focus: #1a75ff;
+  --vd-text-opposite: #ffffff;
+  --vd-toast: rgba(155, 165, 175, 0.12);
+
+  /* Semantic surfaces */
+  --app-bg: var(--vd-bg-1);
+  --app-canvas: #f3f4f5;
+  --app-shell: var(--vd-bg-tab);
+  --app-surface: var(--vd-bg-2);
+  --app-surface-page: var(--vd-bg-3);
+  --app-surface-card: var(--vd-bg-3);
+  --app-surface-raised: var(--vd-bg-3);
+  --app-surface-muted: #f5f6f7;
+  --app-surface-elevated: #eef1f4;
+  --app-onboarding-stage: #eef0f2;
+
+  /* Semantic controls & overlays */
+  --app-control: var(--vd-label-1);
+  --app-control-active: var(--vd-label-2);
+  --app-control-chat: var(--vd-label-chat);
+  --app-hover: var(--vd-hover);
+  --app-mask: var(--vd-mask);
+  --app-toast: var(--vd-toast);
+
+  /* Semantic text */
+  --app-text: var(--vd-text-0);
+  --app-text-primary: var(--vd-text-0);
+  --app-text-secondary: var(--vd-text-1);
+  --app-muted: var(--vd-text-2);
+  --app-text-muted: #6f7278;
+  --app-subtle: var(--vd-text-3);
+  --app-placeholder: var(--vd-text-4);
+
+  /* Semantic accents & status
+   * Red (#ff3650 / #f54960) is reserved for --app-danger / errors.
+   * General emphasis & selection uses blue (--vd-text-focus), and primary actions use --app-primary ink.
+   */
+  --app-accent: var(--vd-text-focus);
+  --app-primary: var(--vd-brand-ink);
+  --app-primary-text: var(--vd-text-opposite);
+  --app-focus: var(--vd-text-focus);
+  --app-focus-bg: var(--vd-bg-focus);
+  --app-focus-border: var(--vd-divider-focus);
+  --app-danger: var(--vd-text-6);
+  --app-success: #2a8b57;
+  --app-warning: #d97805;
+  --app-warning-strong: #f6a30f;
+  --app-warning-soft: rgba(246, 163, 15, 0.1);
+  --app-switch-on: #ffb82e;
+  --app-switch-off: var(--vd-text-5);
+
+  /* Semantic borders */
+  --app-border: var(--vd-divider-1);
+  --app-border-subtle: var(--vd-divider-2);
+  --app-border-strong: #cfd5dc;
+
+  /* Shadows */
+  --app-shadow-floating: 0 12px 30px rgba(25, 30, 37, 0.14);
+  --app-shadow-dialog: 0 28px 80px color-mix(in srgb, var(--app-mask) 76%, transparent);
+
+  /* Radii */
+  --app-radius-xs: 6px;
+  --app-radius-sm: 8px;
+  --app-radius-md: 12px;
+  --app-radius-lg: 20px;
+  --app-radius-pill: 999px;
+
+  /* Typography & motion */
+  --app-font-latin: 'Inter', 'SF Pro Display', 'SF Pro Text', 'Avenir Next', 'Helvetica Neue', Arial, sans-serif;
+  --app-font-zh: 'PingFang SC', 'Microsoft YaHei', sans-serif;
+  --app-font-sans: 'Inter', 'SF Pro Display', 'SF Pro Text', 'Avenir Next', 'Helvetica Neue', Arial, 'PingFang SC', 'Microsoft YaHei', sans-serif;
+  --app-font-mono: ui-monospace, 'SFMono-Regular', Menlo, Monaco, Consolas, monospace;
+  --app-font-keycap: 'PingFang SC', 'HarmonyOS Sans SC', 'Noto Sans SC', -apple-system, BlinkMacSystemFont, 'Microsoft YaHei', sans-serif;
+  --app-action-font-size: 11px;
+  --app-action-font-size-compact: 10px;
+  --app-action-font-weight: 500;
+  --app-motion-fast: 0.12s;
+
+  /* Scrollbar */
+  --app-scrollbar-size: 6px;
+  --app-scrollbar-thumb: rgba(88, 94, 103, 0.28);
+  --app-scrollbar-thumb-hover: rgba(88, 94, 103, 0.48);
+}
+
+:root[data-theme='dark'] {
+  color-scheme: dark;
+
+  /* Base palette (dark) */
+  --vd-bg-1: #0b0c0d;
+  --vd-bg-2: #141517;
+  --vd-bg-3: #202124;
+  --vd-bg-4: #333437;
+  --vd-bg-tab: #141517;
+  --vd-bg-focus: rgba(71, 145, 255, 0.09);
+  --vd-divider-1: #232426;
+  --vd-divider-2: #3b3c40;
+  --vd-divider-focus: rgba(71, 145, 255, 0.3);
+  --vd-hover: rgba(155, 165, 175, 0.12);
+  --vd-label-1: #232324;
+  --vd-label-2: #2f2f30;
+  --vd-label-chat: rgba(47, 47, 48, 0.8);
+  --vd-brand-accent: #f54960;
+  --vd-brand-ink: #f5f7fa;
+  --vd-mask: rgba(9, 11, 15, 0.7);
+  --vd-text-0: #f5f7fa;
+  --vd-text-1: #c3c4c7;
+  --vd-text-2: #969799;
+  --vd-text-3: #707173;
+  --vd-text-4: #575859;
+  --vd-text-5: #434446;
+  --vd-text-6: #f54960;
+  --vd-text-white: #ffffff;
+  --vd-text-link: #476bb2;
+  --vd-text-focus: #4791ff;
+  --vd-text-opposite: #141517;
+  --vd-toast: #424445;
+
+  /* Dark theme semantic overrides */
+  --app-canvas: var(--vd-bg-1);
+  --app-surface-page: var(--vd-bg-3);
+  --app-surface-card: #202124;
+  --app-surface-muted: #191a1c;
+  --app-surface-elevated: #292a2d;
+  --app-onboarding-stage: var(--app-bg);
+  --app-border-subtle: #3b3c40;
+  --app-border-strong: #57595f;
+  --app-text-muted: #a7a9ae;
+  --app-warning: #ffc267;
+  --app-success: #5dc88a;
+  --app-warning-soft: rgba(246, 163, 15, 0.12);
+  --app-shadow-floating: 0 14px 34px rgba(0, 0, 0, 0.38);
+  --app-scrollbar-thumb: rgba(207, 211, 218, 0.22);
+  --app-scrollbar-thumb-hover: rgba(207, 211, 218, 0.38);
+}
+
+:root[lang^='zh'] {
+  --app-font-sans: 'PingFang SC', 'Microsoft YaHei', 'Inter', 'Helvetica Neue', Arial, sans-serif;
+}

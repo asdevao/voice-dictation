@@ -1,0 +1,99 @@
+.vd-titlebar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 40px;
+  padding: 0 8px 0 14px;
+  background-color: transparent;
+  color: var(--app-text-primary);
+  flex-shrink: 0;
+  -webkit-app-region: drag;
+}
+
+.vd-titlebar--compact {
+  height: 36px;
+}
+
+.vd-titlebar__left {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+
+.vd-titlebar__brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+
+.vd-titlebar__icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.vd-titlebar__title {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--app-text-primary);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.vd-titlebar__drag-spacer {
+  flex: 1 1 auto;
+  height: 100%;
+  min-width: 16px;
+}
+
+.vd-titlebar__right {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-shrink: 0;
+  -webkit-app-region: no-drag;
+}
+
+.vd-titlebar__slot {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  -webkit-app-region: no-drag;
+}
+
+.vd-titlebar__controls {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  -webkit-app-region: no-drag;
+}
+
+.vd-titlebar__control {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 30px;
+  height: 28px;
+  padding: 0;
+  border: none;
+  border-radius: var(--app-radius-xs);
+  background: transparent;
+  color: var(--app-muted);
+  transition:
+    background-color var(--app-motion-fast) ease,
+    color var(--app-motion-fast) ease;
+}
+
+.vd-titlebar__control:hover {
+  background-color: var(--app-hover);
+  color: var(--app-text-primary);
+}
+
+.vd-titlebar__control--close:hover {
+  background-color: var(--app-danger);
+  color: #ffffff;
+}

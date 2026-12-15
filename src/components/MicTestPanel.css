@@ -1,0 +1,389 @@
+/* ============================================================================
+ * Shared Microphone Test Panel (spec §6.9, §6.5.3)
+ * Used in Settings -> General (dialog variant) and Onboarding Step 1 (onboarding).
+ * ========================================================================== */
+
+.vd-mic-test {
+  --mic-accent: var(--app-switch-on);
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+  padding: 14px 28px 24px;
+  color: var(--app-text);
+}
+
+.vd-mic-test--onboarding {
+  padding: 16px 12px 8px;
+}
+
+.vd-mic-test__intro {
+  width: 100%;
+  text-align: center;
+}
+
+.vd-mic-test__title {
+  margin: 0;
+  font-size: 16px;
+  line-height: 24px;
+  font-weight: 500;
+  letter-spacing: -0.15px;
+  color: var(--app-text);
+}
+
+.vd-mic-test--onboarding .vd-mic-test__title {
+  font-size: 14px;
+  line-height: 22px;
+}
+
+/* Live waveform container */
+.vd-mic-test__wave {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  width: 100%;
+  height: 72px;
+  margin: 14px 0 10px;
+  padding: 4px 2px;
+  overflow: hidden;
+}
+
+.vd-mic-test--onboarding .vd-mic-test__wave {
+  height: 48px;
+  margin: 12px 0 8px;
+}
+
+.vd-mic-test__bar {
+  flex: 1 1 0;
+  max-width: 4px;
+  min-height: 4px;
+  border-radius: var(--app-radius-pill);
+  background-color: var(--app-border-strong);
+  transition:
+    height 0.12s ease-out,
+    background-color 0.14s ease;
+}
+
+.vd-mic-test__bar.is-active {
+  background-color: var(--mic-accent);
+}
+
+/* Volume bar + elapsed timer row */
+.vd-mic-test__status-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  margin-bottom: 12px;
+}
+
+.vd-mic-test__meter {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.vd-mic-test__meter-icon {
+  flex: 0 0 auto;
+  color: var(--app-muted);
+}
+
+.vd-mic-test__meter-track {
+  flex: 1 1 auto;
+  height: 4px;
+  border-radius: var(--app-radius-pill);
+  background-color: var(--app-control);
+  overflow: hidden;
+}
+
+.vd-mic-test__meter-fill {
+  height: 100%;
+  border-radius: var(--app-radius-pill);
+  background-color: var(--mic-accent);
+  transition: width 0.1s linear;
+}
+
+.vd-mic-test__timing {
+  flex: 0 0 auto;
+  min-width: 28px;
+  text-align: right;
+  font-size: 10px;
+  line-height: 16px;
+  color: var(--app-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Primary action zone (136x56 px) */
+.vd-mic-test__action-zone {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 136px;
+  height: 56px;
+}
+
+.vd-mic-test__start-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  width: 136px;
+  height: 36px;
+  padding: 0 14px;
+  border: 0;
+  border-radius: var(--app-radius-pill);
+  background-color: var(--app-text);
+  color: var(--app-surface);
+  font-size: 12px;
+  font-weight: 500;
+  transition:
+    background-color 0.16s ease,
+    opacity 0.16s ease,
+    transform 0.12s ease;
+}
+
+.vd-mic-test__start-btn:hover {
+  background-color: color-mix(in srgb, var(--app-text) 88%, var(--app-surface));
+}
+
+.vd-mic-test__start-btn:active {
+  transform: scale(0.97);
+}
+
+.vd-mic-test__stop-wrap {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 56px;
+  height: 56px;
+}
+
+.vd-mic-test__progress-ring {
+  position: absolute;
+  inset: 0;
+  transform: rotate(-90deg);
+  pointer-events: none;
+}
+
+.vd-mic-test__ring-track {
+  stroke: var(--app-border);
+}
+
+.vd-mic-test__ring-fill {
+  stroke: var(--mic-accent);
+  transition: stroke-dashoffset 0.18s linear;
+}
+
+.vd-mic-test__stop-btn {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background-color: var(--app-text);
+  color: var(--app-surface);
+  transition:
+    background-color 0.14s ease,
+    transform 0.12s ease;
+}
+
+.vd-mic-test__stop-btn:hover {
+  background-color: color-mix(in srgb, var(--app-text) 88%, var(--app-surface));
+}
+
+.vd-mic-test__stop-btn:active {
+  transform: scale(0.95);
+}
+
+/* Playback row (spec §6.9 .microphoneTestPlayer) */
+.vd-mic-test__player {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  min-height: 44px;
+  margin-top: 22px;
+}
+
+.vd-mic-test--onboarding .vd-mic-test__player {
+  margin-top: 18px;
+}
+
+.vd-mic-test__play-btn {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  flex: 0 0 36px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background-color: var(--app-text);
+  color: var(--app-surface);
+  transition:
+    background-color 0.14s ease,
+    opacity 0.14s ease,
+    transform 0.12s ease;
+}
+
+.vd-mic-test__play-btn:hover:not(:disabled) {
+  background-color: color-mix(in srgb, var(--app-text) 88%, var(--app-surface));
+}
+
+.vd-mic-test__play-btn:active:not(:disabled) {
+  transform: scale(0.96);
+}
+
+.vd-mic-test__play-btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.vd-mic-test__slider {
+  -webkit-appearance: none;
+  appearance: none;
+  flex: 1 1 auto;
+  min-width: 0;
+  height: 4px;
+  margin: 7px 0;
+  border-radius: var(--app-radius-pill);
+  background-color: var(--app-border-strong);
+  cursor: pointer;
+}
+
+.vd-mic-test__slider:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.vd-mic-test__slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 8px;
+  height: 8px;
+  border: 0;
+  border-radius: 50%;
+  background-color: var(--mic-accent);
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.28);
+  transition: transform 0.12s ease;
+}
+
+.vd-mic-test__slider:hover:not(:disabled)::-webkit-slider-thumb {
+  transform: scale(1.25);
+}
+
+.vd-mic-test__slider::-moz-range-thumb {
+  width: 8px;
+  height: 8px;
+  border: 0;
+  border-radius: 50%;
+  background-color: var(--mic-accent);
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.28);
+}
+
+/* Warnings, errors, and hints */
+.vd-mic-test__warning {
+  width: 100%;
+  margin-top: 12px;
+  padding: 10px 12px;
+  border-radius: 9px;
+  background-color: var(--app-warning-soft);
+  color: var(--app-warning);
+  font-size: 12px;
+  line-height: 19px;
+  text-align: center;
+}
+
+.vd-mic-test__error {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  width: 100%;
+  margin-top: 12px;
+  padding: 10px 12px;
+  border-radius: 9px;
+  color: var(--app-danger);
+  background-color: color-mix(in srgb, var(--app-danger) 7%, var(--app-surface));
+  font-size: 12px;
+  line-height: 19px;
+  text-align: center;
+}
+
+.vd-mic-test__settings-link {
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font-size: 12px;
+  font-weight: 500;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.vd-mic-test__hint {
+  margin: 14px 0 0;
+  color: var(--app-muted);
+  font-size: 11px;
+  line-height: 18px;
+  text-align: center;
+}
+
+/* Shared 54x32 px dialog trigger button style (spec §6.9 .microphoneTestTrigger) */
+.vd-mic-test-trigger {
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 54px;
+  height: 32px;
+  padding: 0 12px;
+  border: 1px solid var(--app-border);
+  border-radius: var(--app-radius-sm);
+  color: var(--app-text-secondary);
+  font-size: var(--app-action-font-size);
+  font-weight: var(--app-action-font-weight);
+  background-color: var(--app-surface);
+  transition:
+    background-color var(--app-motion-fast) ease,
+    border-color var(--app-motion-fast) ease,
+    color var(--app-motion-fast) ease;
+}
+
+.vd-mic-test-trigger:hover:not(:disabled) {
+  background-color: var(--app-hover);
+  border-color: var(--app-border-strong);
+  color: var(--app-text);
+}
+
+.vd-mic-test-trigger:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+/* Focus ring per spec §6.9 */
+.vd-mic-test button:focus-visible,
+.vd-mic-test input:focus-visible {
+  outline: 2px solid var(--app-focus);
+  outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .vd-mic-test__bar,
+  .vd-mic-test__meter-fill,
+  .vd-mic-test__start-btn,
+  .vd-mic-test__stop-btn,
+  .vd-mic-test__ring-fill,
+  .vd-mic-test__play-btn,
+  .vd-mic-test__slider::-webkit-slider-thumb,
+  .vd-mic-test-trigger {
+    transition: none;
+  }
+}

@@ -1,0 +1,112 @@
+/* ============================================================================
+ * Toggle Switch matching original .settingsSwitch / .appSwitch (spec §4.3.2)
+ * Track: 36x20 px (md), Knob: 16x16 px, Travel: 16 px, On: --app-switch-on
+ * ========================================================================== */
+
+.vd-switch-field {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.vd-switch-field__label {
+  font-size: 13px;
+  color: var(--app-text-primary);
+  cursor: pointer;
+}
+
+.vd-switch-field--disabled .vd-switch-field__label {
+  opacity: 0.62;
+  cursor: not-allowed;
+}
+
+.vd-switch {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  padding: 0;
+  border: 0;
+  border-radius: var(--app-radius-pill);
+  background-color: var(--app-switch-off);
+  transition:
+    background-color 0.15s ease,
+    transform 0.1s ease,
+    opacity var(--app-motion-fast) ease;
+}
+
+.vd-switch--md {
+  width: 36px;
+  height: 20px;
+  flex: 0 0 36px;
+}
+
+.vd-switch--sm {
+  width: 30px;
+  height: 16px;
+  flex: 0 0 30px;
+}
+
+.vd-switch:active:not(:disabled) {
+  transform: scale(0.96);
+}
+
+.vd-switch:focus-visible {
+  outline: 2px solid color-mix(in srgb, var(--app-focus) 68%, transparent);
+  outline-offset: 2px;
+}
+
+.vd-switch--checked {
+  background-color: var(--app-switch-on);
+}
+
+.vd-switch--disabled,
+.vd-switch:disabled {
+  cursor: not-allowed;
+  opacity: 0.62;
+}
+
+.vd-switch__thumb {
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  display: block;
+  border-radius: 50%;
+  background-color: var(--vd-text-white);
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.22);
+  transition:
+    transform 0.15s ease,
+    background-color 0.15s ease;
+}
+
+.vd-switch--md .vd-switch__thumb {
+  width: 16px;
+  height: 16px;
+}
+
+.vd-switch--sm .vd-switch__thumb {
+  width: 12px;
+  height: 12px;
+}
+
+.vd-switch--checked .vd-switch__thumb {
+  background-color: var(--app-surface-raised);
+}
+
+.vd-switch--md.vd-switch--checked .vd-switch__thumb {
+  transform: translateX(16px);
+}
+
+.vd-switch--sm.vd-switch--checked .vd-switch__thumb {
+  transform: translateX(14px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .vd-switch,
+  .vd-switch__thumb {
+    transition: none;
+  }
+
+  .vd-switch:active:not(:disabled) {
+    transform: none;
+  }
+}

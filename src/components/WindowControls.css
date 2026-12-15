@@ -1,0 +1,115 @@
+/* ============================================================================
+ * Floating Windows Caption Controls & Top Drag Region (spec §3.0, §4.1)
+ * ========================================================================== */
+
+.vd-window-controls {
+  position: fixed;
+  z-index: 10001;
+  top: 0;
+  left: 0;
+  right: 0;
+  display: flex;
+  align-items: stretch;
+  justify-content: flex-end;
+  width: 100%;
+  height: 46px;
+  pointer-events: none;
+  -webkit-app-region: drag;
+}
+
+.vd-window-controls__drag {
+  flex: 1 1 auto;
+  height: 100%;
+  pointer-events: auto;
+  -webkit-app-region: drag;
+}
+
+.vd-window-controls__group {
+  display: inline-flex;
+  align-items: stretch;
+  gap: 0;
+  flex: 0 0 auto;
+  pointer-events: auto;
+  -webkit-app-region: no-drag;
+}
+
+.vd-window-controls__btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 46px;
+  height: 46px;
+  padding: 0;
+  margin: 0;
+  border: 0;
+  border-radius: 0;
+  background-color: transparent;
+  color: #939599;
+  transition:
+    background-color var(--app-motion-fast) ease,
+    color var(--app-motion-fast) ease;
+  -webkit-app-region: no-drag;
+}
+
+.vd-window-controls__btn:hover {
+  background-color: rgba(23, 24, 26, 0.07);
+}
+
+.vd-window-controls__btn:active {
+  background-color: rgba(23, 24, 26, 0.12);
+}
+
+:root[data-theme='dark'] .vd-window-controls__btn:hover {
+  background-color: rgba(255, 255, 255, 0.08);
+}
+
+:root[data-theme='dark'] .vd-window-controls__btn:active {
+  background-color: rgba(255, 255, 255, 0.14);
+}
+
+.vd-window-controls__btn--close:hover,
+.vd-window-controls__btn--close:active,
+:root[data-theme='dark'] .vd-window-controls__btn--close:hover,
+:root[data-theme='dark'] .vd-window-controls__btn--close:active {
+  background-color: #c42b1c;
+  color: #ffffff;
+}
+
+.vd-window-controls__btn:focus-visible {
+  outline: 2px solid #77797d;
+  outline-offset: -3px;
+}
+
+.vd-window-controls__icon {
+  display: block;
+  width: 20px;
+  height: 20px;
+  flex-shrink: 0;
+}
+
+/*
+ * Default top clearance beneath the 46px floating controls/drag strip so sidebars
+ * and page headers reach flush to the top while interactive content stays clear.
+ * Follow-up window lanes can override via --vd-window-controls-inset.
+ */
+.vd-window-controls ~ .vd-main-shell .vd-main-sidebar {
+  padding-top: var(--vd-window-controls-inset, 48px);
+}
+
+.vd-window-controls ~ .vd-main-shell .vd-page {
+  padding-top: var(--vd-window-controls-inset, 52px);
+}
+
+.vd-window-controls ~ .settings-body .settings-sidebar {
+  padding-top: var(--vd-window-controls-inset, 54px);
+}
+
+.vd-window-controls ~ .settings-body .settings-content {
+  padding-top: var(--vd-window-controls-inset, 54px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .vd-window-controls__btn {
+    transition: none;
+  }
+}

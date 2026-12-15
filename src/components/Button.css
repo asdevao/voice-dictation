@@ -1,0 +1,125 @@
+.vd-btn {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  border: 1px solid transparent;
+  border-radius: var(--app-radius-sm);
+  font-weight: 500;
+  line-height: 1;
+  white-space: nowrap;
+  text-decoration: none;
+  transition:
+    background-color var(--app-motion-fast) ease,
+    border-color var(--app-motion-fast) ease,
+    color var(--app-motion-fast) ease,
+    box-shadow var(--app-motion-fast) ease,
+    transform var(--app-motion-fast) ease,
+    opacity var(--app-motion-fast) ease;
+}
+
+.vd-btn:active:not(:disabled) {
+  transform: scale(0.98);
+}
+
+.vd-btn:disabled {
+  cursor: not-allowed;
+  opacity: 0.48;
+}
+
+.vd-btn--sm {
+  height: 28px;
+  padding: 0 10px;
+  font-size: 12px;
+  border-radius: var(--app-radius-xs);
+}
+
+.vd-btn--md {
+  height: 34px;
+  padding: 0 14px;
+  font-size: 13px;
+}
+
+.vd-btn--icon-only.vd-btn--sm {
+  width: 28px;
+  padding: 0;
+}
+
+.vd-btn--icon-only.vd-btn--md {
+  width: 34px;
+  padding: 0;
+}
+
+.vd-btn--full {
+  width: 100%;
+}
+
+.vd-btn__icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.vd-btn__label {
+  display: inline-flex;
+  align-items: center;
+}
+
+.vd-btn__spinner svg {
+  animation: vd-btn-spin 0.85s linear infinite;
+}
+
+@keyframes vd-btn-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* Primary */
+.vd-btn--primary {
+  background-color: var(--app-primary);
+  color: var(--app-primary-text);
+  border-color: var(--app-primary);
+}
+
+.vd-btn--primary:hover:not(:disabled) {
+  opacity: 0.88;
+}
+
+/* Secondary */
+.vd-btn--secondary {
+  background-color: var(--app-control);
+  color: var(--app-text-primary);
+  border-color: var(--app-border);
+}
+
+.vd-btn--secondary:hover:not(:disabled) {
+  background-color: var(--app-surface-elevated);
+  border-color: var(--app-border-strong);
+}
+
+/* Ghost */
+.vd-btn--ghost {
+  background-color: transparent;
+  color: var(--app-text-secondary);
+}
+
+.vd-btn--ghost:hover:not(:disabled) {
+  background-color: var(--app-hover);
+  color: var(--app-text-primary);
+}
+
+/* Danger */
+.vd-btn--danger {
+  background-color: color-mix(in srgb, var(--app-danger) 12%, transparent);
+  color: var(--app-danger);
+  border-color: color-mix(in srgb, var(--app-danger) 30%, transparent);
+}
+
+.vd-btn--danger:hover:not(:disabled) {
+  background-color: var(--app-danger);
+  border-color: var(--app-danger);
+  color: #ffffff;
+}

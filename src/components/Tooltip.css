@@ -1,0 +1,61 @@
+.vd-tooltip {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+}
+
+.vd-tooltip__trigger {
+  display: inline-flex;
+  align-items: center;
+}
+
+.vd-tooltip__bubble {
+  position: absolute;
+  z-index: 900;
+  max-width: 240px;
+  padding: 5px 9px;
+  border: 1px solid var(--app-border-strong);
+  border-radius: var(--app-radius-xs);
+  background: linear-gradient(var(--app-toast), var(--app-toast)), var(--app-surface-card);
+  color: var(--app-text-primary);
+  font-size: 12px;
+  font-weight: 400;
+  line-height: 1.4;
+  white-space: nowrap;
+  pointer-events: none;
+  box-shadow: var(--app-shadow-floating);
+  animation: vd-tooltip-in 0.12s ease-out;
+}
+
+.vd-tooltip__bubble--top {
+  bottom: calc(100% + 6px);
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+.vd-tooltip__bubble--bottom {
+  top: calc(100% + 6px);
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+.vd-tooltip__bubble--left {
+  right: calc(100% + 6px);
+  top: 50%;
+  transform: translateY(-50%);
+}
+
+.vd-tooltip__bubble--right {
+  left: calc(100% + 6px);
+  top: 50%;
+  transform: translateY(-50%);
+}
+
+@keyframes vd-tooltip-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}

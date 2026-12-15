@@ -1,0 +1,385 @@
+html[data-window='toast-notice'],
+html[data-window='toast-notice'] body,
+html[data-window='toast-notice'] #root {
+  margin: 0;
+  width: 100%;
+  height: 100%;
+  background-color: transparent !important;
+  overflow: hidden;
+  color-scheme: dark;
+}
+
+.vd-window-toast-notice {
+  --notice-text: #f4f4f5;
+  --notice-muted: #a6a6ad;
+  box-sizing: border-box;
+  width: 100vw;
+  height: 100vh;
+  margin: 0;
+  background-color: transparent;
+  color: var(--notice-text);
+  color-scheme: dark;
+  font-family: var(--app-font-sans);
+}
+
+.vd-window-toast-notice--typing {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  align-items: center;
+  padding: 10px 12px;
+}
+
+.vd-window-toast-notice--hotword {
+  display: grid;
+  place-items: center;
+  padding: 0;
+}
+
+/* ---------- Typing Hint (§6.2) ---------- */
+
+.vd-toast-typing-card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 32px;
+  width: max-content;
+  min-width: min(222px, 100%);
+  max-width: 100%;
+  min-height: 60px;
+  padding: 17px;
+  border: 1px solid #3b3c40;
+  border-radius: 12px;
+  background-color: #0b0c0dcc;
+  color: #d2d3d6;
+  font: 500 12px/18px var(--app-font-sans);
+  box-sizing: border-box;
+  color-scheme: dark;
+}
+
+.vd-toast-typing-copy {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  min-width: 0;
+}
+
+.vd-toast-typing-segment {
+  white-space: nowrap;
+}
+
+.vd-toast-typing-hotkey {
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 4px;
+  max-width: 100%;
+}
+
+.vd-toast-typing-key-group {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  max-width: 100%;
+}
+
+.vd-toast-typing-plus {
+  color: #969799;
+  font-size: 11px;
+  line-height: 1;
+}
+
+.vd-toast-typing-card kbd.vd-toast-typing-key {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  max-width: 100%;
+  min-height: 24px;
+  padding: 2px 6px;
+  border: 0.714px solid #3b3c40;
+  border-radius: 8px;
+  background-color: #2f2f30;
+  color: inherit;
+  font: inherit;
+  box-shadow: none;
+  white-space: nowrap;
+}
+
+.vd-toast-typing-close {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 auto;
+  width: 21px;
+  height: 21px;
+  padding: 0;
+  border: 0.5px solid #5f5f5f;
+  border-radius: 50%;
+  background: transparent;
+  color: #969799;
+  cursor: pointer;
+  transition:
+    background-color 0.12s ease,
+    color 0.12s ease;
+}
+
+.vd-toast-typing-close::before {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 32px;
+  height: 32px;
+  transform: translate(-50%, -50%);
+}
+
+.vd-toast-typing-close:hover {
+  background-color: #ffffff14;
+  color: #d2d3d6;
+}
+
+.vd-toast-typing-close:focus-visible {
+  outline: 2px solid #e5e5e9;
+  outline-offset: 2px;
+}
+
+/* ---------- Hot Word Toast (§6.3) ---------- */
+
+.vd-toast-hotword-card {
+  position: relative;
+  max-width: calc(100vw - 24px);
+  padding: 17px;
+  border: 1px solid #3b3c40;
+  border-radius: 12px;
+  background-color: #0b0c0dcc;
+  box-sizing: border-box;
+  color-scheme: dark;
+}
+
+.vd-toast-hotword-card--single {
+  min-width: min(328px, calc(100vw - 24px));
+  max-width: min(352px, calc(100vw - 24px));
+  min-height: 66px;
+}
+
+.vd-toast-hotword-card--multiple {
+  width: max-content;
+  min-width: min(270px, calc(100vw - 24px));
+  max-width: min(328px, calc(100vw - 24px));
+}
+
+.vd-toast-hotword-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  height: 20px;
+  color: #d2d3d6;
+  font-family: var(--app-font-sans);
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 18px;
+  white-space: nowrap;
+}
+
+.vd-toast-hotword-title {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.vd-toast-hotword-list-frame {
+  position: relative;
+  margin-top: 12px;
+  overflow: hidden;
+}
+
+.vd-toast-hotword-list {
+  display: grid;
+  max-height: 128px;
+  overflow-x: hidden;
+  overflow-y: auto;
+  scrollbar-width: none;
+}
+
+.vd-toast-hotword-list::-webkit-scrollbar {
+  display: none;
+}
+
+.vd-toast-hotword-list-frame--has-more .vd-toast-hotword-list {
+  -webkit-mask-image: linear-gradient(
+    180deg,
+    #000 0,
+    #000 calc(100% - 36px),
+    rgba(0, 0, 0, 0.42) calc(100% - 16px),
+    transparent 100%
+  );
+  mask-image: linear-gradient(
+    180deg,
+    #000 0,
+    #000 calc(100% - 36px),
+    rgba(0, 0, 0, 0.42) calc(100% - 16px),
+    transparent 100%
+  );
+}
+
+.vd-toast-hotword-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-width: 0;
+  height: 32px;
+}
+
+.vd-toast-hotword-row--single {
+  width: 100%;
+}
+
+.vd-toast-hotword-single-content {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  flex: 1 1 auto;
+  min-width: 0;
+  width: 100%;
+  height: 32px;
+}
+
+.vd-toast-hotword-message,
+.vd-toast-hotword-word {
+  flex: 1 1 auto;
+  min-width: 0;
+  overflow: hidden;
+  color: #969799;
+  font-family: var(--app-font-sans);
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 20px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.vd-toast-hotword-undo {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 auto;
+  height: 32px;
+  padding: 3px 12px;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  color: #d2d3d6;
+  font-family: var(--app-font-sans);
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 18px;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: color 0.12s ease;
+}
+
+.vd-toast-hotword-undo:hover {
+  color: #f1f2f4;
+}
+
+.vd-toast-hotword-undo:focus-visible {
+  outline: 2px solid #d2d3d6;
+  outline-offset: -2px;
+}
+
+/* ---------- 20×20 Circular SVG Countdown Close Ring ---------- */
+
+.vd-toast-hotword-close {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 auto;
+  width: 20px;
+  height: 20px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: #969799;
+  cursor: pointer;
+  transition:
+    background-color 0.12s ease,
+    color 0.12s ease;
+}
+
+.vd-toast-hotword-close:hover {
+  color: #d2d3d6;
+  background-color: #ffffff0f;
+}
+
+.vd-toast-hotword-close:focus-visible {
+  outline: 2px solid #d2d3d6;
+  outline-offset: 2px;
+}
+
+.vd-toast-countdown {
+  position: absolute;
+  inset: 0;
+  width: 20px;
+  height: 20px;
+  transform: rotate(-90deg);
+  pointer-events: none;
+  overflow: visible;
+}
+
+.vd-toast-countdown__track {
+  fill: none;
+  stroke: #5f5f5f;
+  stroke-width: 0.5px;
+}
+
+.vd-toast-countdown__progress {
+  fill: none;
+  stroke: #d2d3d6;
+  stroke-width: 1px;
+  stroke-linecap: round;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 0;
+}
+
+.vd-toast-countdown__progress--animated {
+  animation: vd-hotword-countdown var(--vd-toast-duration, 3000ms) linear forwards;
+}
+
+.vd-toast-countdown__progress--preview {
+  stroke-dashoffset: 0.25;
+}
+
+.vd-toast-hotword-card.is-paused .vd-toast-countdown__progress,
+.vd-toast-hotword-card:focus-within .vd-toast-countdown__progress {
+  animation-play-state: paused;
+}
+
+.vd-toast-hotword-close__icon {
+  position: relative;
+  z-index: 1;
+  pointer-events: none;
+}
+
+@keyframes vd-hotword-countdown {
+  from {
+    stroke-dashoffset: 0;
+  }
+  to {
+    stroke-dashoffset: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .vd-toast-typing-close,
+  .vd-toast-hotword-close,
+  .vd-toast-hotword-undo {
+    transition: none;
+  }
+}

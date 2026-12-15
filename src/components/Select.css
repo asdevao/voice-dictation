@@ -1,0 +1,379 @@
+/* ============================================================================
+ * Custom-styled native <select> matching original .appSelect (spec §3.3.7, §4.3.3)
+ * Uses CSS customizable select (appearance: base-select + ::picker(select))
+ * with clean fallback for non-supporting environments.
+ * ========================================================================== */
+
+.vd-select {
+  --app-select-height: 34px;
+  --app-select-min-width: 140px;
+  --app-select-radius: 9px;
+  --app-select-font-size: 13px;
+  --app-select-font-weight: 500;
+  --app-select-padding: 13px;
+  --app-select-border: var(--vd-divider-2);
+  --app-select-border-hover: var(--app-border-strong);
+  --app-select-text: var(--app-text-secondary);
+  --app-select-selected-text: var(--app-text-primary);
+  --app-select-muted: var(--app-muted);
+  --app-select-bg: var(--app-surface-raised);
+  --app-select-menu-bg: var(--app-surface-raised);
+  --app-select-menu-min-width: 168px;
+  --app-select-menu-radius: 12px;
+  --app-select-menu-shadow:
+    0 16px 36px rgba(24, 31, 42, 0.14),
+    0 2px 8px rgba(24, 31, 42, 0.06);
+  --app-select-option-height: 34px;
+  --app-select-option-radius: 8px;
+  --app-select-hover: var(--app-control);
+  --app-select-selected: var(--app-focus-bg);
+  --app-select-accent: var(--app-focus);
+  --app-select-inset-highlight: inset 0 1px rgba(255, 255, 255, 0.4);
+
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  min-width: var(--app-select-min-width);
+  max-width: 100%;
+}
+
+:root[data-theme='dark'] .vd-select:not(.vd-select--overlay) {
+  --app-select-border: var(--vd-divider-2);
+  --app-select-border-hover: var(--app-border-strong);
+  --app-select-text: var(--app-text-secondary);
+  --app-select-selected-text: var(--app-text-primary);
+  --app-select-muted: var(--app-muted);
+  --app-select-bg: var(--app-surface-raised);
+  --app-select-menu-bg: var(--app-surface-raised);
+  --app-select-hover: var(--app-hover);
+  --app-select-selected: var(--app-control-active);
+  --app-select-accent: var(--app-focus);
+  --app-select-inset-highlight: inset 0 1px rgba(255, 255, 255, 0.04);
+  --app-select-menu-shadow:
+    0 16px 36px rgba(0, 0, 0, 0.42),
+    0 2px 8px rgba(0, 0, 0, 0.24);
+}
+
+/* Size modifiers */
+.vd-select--sm {
+  --app-select-height: 32px;
+  --app-select-min-width: 120px;
+  --app-select-font-size: 12.5px;
+  --app-select-padding: 11px;
+}
+
+.vd-select--md {
+  --app-select-height: 34px;
+  --app-select-min-width: 140px;
+  --app-select-font-size: 13px;
+  --app-select-padding: 13px;
+}
+
+/* Spec §3.3.7 & §4.3.3 variants */
+.vd-select--settings {
+  --app-select-height: 34px;
+  --app-select-min-width: 140px;
+  --app-select-radius: 9px;
+  --app-select-font-size: 13px;
+  --app-select-font-weight: 500;
+  --app-select-padding: 13px;
+  --app-select-menu-min-width: 168px;
+}
+
+.vd-select--compact {
+  --app-select-height: 28px;
+  --app-select-min-width: 118px;
+  --app-select-radius: 8px;
+  --app-select-font-size: 11px;
+  --app-select-font-weight: 600;
+  --app-select-padding: 9px;
+  --app-select-menu-min-width: 146px;
+}
+
+.vd-select--onboarding {
+  --app-select-height: 32px;
+  --app-select-min-width: 92px;
+  --app-select-radius: 8px;
+  --app-select-font-size: 12px;
+  --app-select-font-weight: 500;
+  --app-select-padding: 10px;
+}
+
+.vd-select--transparent {
+  --app-select-height: 32px;
+  --app-select-min-width: 76px;
+  --app-select-radius: var(--app-radius-sm);
+  --app-select-font-size: 12px;
+  --app-select-font-weight: 500;
+  --app-select-padding: 10px;
+  --app-select-bg: transparent;
+  --app-select-inset-highlight: none;
+}
+
+.vd-select--overlay {
+  color-scheme: dark;
+  --app-select-height: 24px;
+  --app-select-min-width: 88px;
+  --app-select-radius: 9px;
+  --app-select-font-size: 13px;
+  --app-select-font-weight: 600;
+  --app-select-padding: 9px;
+  --app-select-border: #414347;
+  --app-select-border-hover: rgba(185, 255, 125, 0.48);
+  --app-select-text: #d8d9dc;
+  --app-select-selected-text: #f1f7ed;
+  --app-select-muted: #8f9298;
+  --app-select-bg: #303134;
+  --app-select-menu-bg: linear-gradient(180deg, rgba(38, 39, 42, 0.98), rgba(28, 29, 31, 0.98));
+  --app-select-menu-min-width: 156px;
+  --app-select-menu-radius: 10px;
+  --app-select-menu-shadow:
+    0 18px 40px rgba(0, 0, 0, 0.32),
+    0 3px 10px rgba(0, 0, 0, 0.2),
+    inset 0 1px rgba(255, 255, 255, 0.04);
+  --app-select-option-height: 32px;
+  --app-select-option-radius: 7px;
+  --app-select-hover: rgba(255, 255, 255, 0.065);
+  --app-select-selected: rgba(185, 255, 125, 0.11);
+  --app-select-accent: #b9ff7d;
+  --app-select-inset-highlight: none;
+}
+
+.vd-select--full {
+  display: flex;
+  width: 100%;
+  min-width: 0;
+}
+
+/* Trigger base styles (works in both fallback and base-select modes) */
+.vd-select__native {
+  width: 100%;
+  min-width: 0;
+  height: var(--app-select-height);
+  padding: 0 calc(var(--app-select-padding) + 20px) 0 var(--app-select-padding);
+  appearance: none;
+  -webkit-appearance: none;
+  border: 1px solid var(--app-select-border);
+  border-radius: var(--app-select-radius);
+  background-color: var(--app-select-bg);
+  color: var(--app-select-text);
+  font-size: var(--app-select-font-size);
+  font-weight: var(--app-select-font-weight);
+  line-height: 1.3;
+  text-align: left;
+  box-shadow: var(--app-select-inset-highlight);
+  cursor: pointer;
+  outline: none;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  transition:
+    border-color 0.14s ease,
+    background-color 0.14s ease,
+    box-shadow 0.14s ease;
+}
+
+.vd-select__native:hover:not(:disabled) {
+  border-color: var(--app-select-border-hover);
+  background-color: color-mix(in srgb, var(--app-select-bg) 92%, var(--app-select-hover));
+}
+
+.vd-select__native:focus-visible:not(:disabled) {
+  outline: 2px solid color-mix(in srgb, var(--app-focus) 68%, transparent);
+  outline-offset: 2px;
+  box-shadow: 0 5px 14px rgba(24, 31, 42, 0.07);
+}
+
+.vd-select__native:disabled {
+  background-color: var(--app-surface-muted);
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.vd-select__native option {
+  background-color: var(--app-surface-raised);
+  color: var(--app-select-text);
+}
+
+/* Hide trigger button helper when base-select is unsupported */
+.vd-select__trigger-btn {
+  display: none;
+}
+
+.vd-select__chevron {
+  position: absolute;
+  right: 10px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 14px;
+  height: 14px;
+  color: var(--app-select-muted);
+  pointer-events: none;
+  transition:
+    transform 0.15s ease,
+    color 0.15s ease;
+}
+
+.vd-select--disabled .vd-select__chevron {
+  opacity: 0.55;
+}
+
+/* ============================================================================
+ * Modern CSS Customizable Select (Chromium 135+ / Edge WebView2)
+ * ========================================================================== */
+@supports (appearance: base-select) {
+  .vd-select__native {
+    appearance: base-select;
+    display: inline-flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 0 11px 0 var(--app-select-padding);
+  }
+
+  .vd-select__native:open {
+    border-color: var(--app-select-border-hover);
+    box-shadow: 0 5px 14px rgba(24, 31, 42, 0.07);
+  }
+
+  :root[data-theme='dark'] .vd-select__native:open {
+    box-shadow: 0 5px 14px rgba(0, 0, 0, 0.28);
+  }
+
+  .vd-select__trigger-btn {
+    display: contents;
+  }
+
+  .vd-select__value {
+    flex: 1 1 auto;
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    text-align: left;
+  }
+
+  .vd-select__chevron {
+    display: none;
+  }
+
+  .vd-select__native::picker-icon {
+    content: '';
+    display: block;
+    width: 14px;
+    height: 14px;
+    flex: 0 0 14px;
+    margin-left: auto;
+    background-color: var(--app-select-muted);
+    mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E")
+      center / contain no-repeat;
+    transition:
+      transform 0.15s ease,
+      background-color 0.15s ease;
+  }
+
+  .vd-select__native:open::picker-icon {
+    transform: rotate(180deg);
+    background-color: var(--app-select-text);
+  }
+
+  .vd-select__native::picker(select) {
+    appearance: base-select;
+    box-sizing: border-box;
+    inset: auto;
+    top: anchor(bottom);
+    right: anchor(right);
+    position-try-fallbacks: flip-block, flip-inline;
+    margin-block: 7px;
+    min-width: max(100%, var(--app-select-menu-min-width));
+    max-height: 248px;
+    padding: 6px;
+    border: 1px solid var(--app-select-border);
+    border-radius: var(--app-select-menu-radius);
+    background: var(--app-select-menu-bg);
+    color: var(--app-select-text);
+    box-shadow: var(--app-select-menu-shadow);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    opacity: 0;
+    transform: translateY(-3px) scale(0.985);
+    transition:
+      opacity 0.13s cubic-bezier(0.2, 0.8, 0.2, 1),
+      transform 0.13s cubic-bezier(0.2, 0.8, 0.2, 1),
+      overlay 0.13s allow-discrete,
+      display 0.13s allow-discrete;
+  }
+
+  .vd-select__native:open::picker(select) {
+    display: grid;
+    gap: 2px;
+    opacity: 1;
+    transform: none;
+  }
+
+  @starting-style {
+    .vd-select__native:open::picker(select) {
+      opacity: 0;
+      transform: translateY(-3px) scale(0.985);
+    }
+  }
+
+  .vd-select__native option {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    min-height: var(--app-select-option-height);
+    padding: 0 10px;
+    border: 0;
+    border-radius: var(--app-select-option-radius);
+    background: transparent;
+    color: var(--app-select-text);
+    font-size: var(--app-select-font-size);
+    font-weight: var(--app-select-font-weight);
+    line-height: 1.35;
+    text-align: left;
+    cursor: pointer;
+    transition:
+      color 0.1s ease,
+      background-color 0.1s ease;
+  }
+
+  .vd-select__native option:hover:not(:disabled) {
+    background-color: var(--app-select-hover);
+  }
+
+  .vd-select__native option:checked {
+    background-color: var(--app-select-selected);
+    color: var(--app-select-selected-text);
+  }
+
+  .vd-select__native option:disabled {
+    opacity: 0.55;
+    cursor: not-allowed;
+  }
+
+  .vd-select__native option::checkmark {
+    order: 2;
+    margin-left: auto;
+    content: '';
+    display: block;
+    width: 14px;
+    height: 14px;
+    flex: 0 0 14px;
+    background-color: var(--app-select-accent);
+    mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='20 6 9 17 4 12'/%3E%3C/svg%3E")
+      center / contain no-repeat;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .vd-select__native,
+  .vd-select__chevron,
+  .vd-select__native::picker-icon,
+  .vd-select__native::picker(select),
+  .vd-select__native option {
+    transition: none;
+  }
+}

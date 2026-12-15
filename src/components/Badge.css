@@ -1,0 +1,73 @@
+.vd-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  max-width: 100%;
+  border-radius: var(--app-radius-pill);
+  font-weight: 500;
+  line-height: 1.2;
+  white-space: nowrap;
+  vertical-align: middle;
+  border: 1px solid transparent;
+}
+
+.vd-badge--sm {
+  height: 20px;
+  padding: 0 7px;
+  font-size: 11px;
+}
+
+.vd-badge--md {
+  height: 24px;
+  padding: 0 9px;
+  font-size: 12px;
+}
+
+.vd-badge__dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background-color: currentColor;
+  flex-shrink: 0;
+}
+
+.vd-badge__icon {
+  display: inline-flex;
+  align-items: center;
+  flex-shrink: 0;
+}
+
+.vd-badge__label {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.vd-badge--default {
+  background-color: var(--app-control);
+  border-color: var(--app-border);
+  color: var(--app-text-secondary);
+}
+
+.vd-badge--info {
+  background-color: var(--app-focus-bg);
+  border-color: color-mix(in srgb, var(--app-focus) 24%, transparent);
+  color: var(--app-focus);
+}
+
+.vd-badge--success {
+  background-color: color-mix(in srgb, var(--app-success) 13%, transparent);
+  border-color: color-mix(in srgb, var(--app-success) 26%, transparent);
+  color: var(--app-success);
+}
+
+.vd-badge--warning {
+  background-color: var(--app-warning-soft);
+  border-color: color-mix(in srgb, var(--app-warning) 28%, transparent);
+  color: var(--app-warning);
+}
+
+.vd-badge--danger {
+  background-color: color-mix(in srgb, var(--app-danger) 12%, transparent);
+  border-color: color-mix(in srgb, var(--app-danger) 26%, transparent);
+  color: var(--app-danger);
+}

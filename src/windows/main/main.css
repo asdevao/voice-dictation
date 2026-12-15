@@ -1,0 +1,85 @@
+/* ==========================================================================
+   VoiceDictation Main Window Styles - rules that do not belong to one rewritten page yet
+
+   The shell and the pages live in ./styles/{base,shell,record-row,home,pages,history,dictionary,
+   usage,onboarding}.css (numbers follow docs/local-reference/original-visual-spec.md). This file keeps the
+   floating feedback toast and the animation keyframes shared by the pages.
+   ========================================================================== */
+
+/* ==========================================================================
+   Floating Inline Feedback Toast
+   ========================================================================== */
+
+.vd-main-toast {
+  position: fixed;
+  right: 22px;
+  bottom: 20px;
+  z-index: 60;
+  max-width: 420px;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 10px 12px 10px 14px;
+  border-radius: var(--app-radius-md);
+  background-color: var(--app-surface-card);
+  border: 1px solid var(--app-border-subtle);
+  box-shadow: var(--app-shadow-floating);
+  font-size: 13px;
+  color: var(--app-text-primary);
+}
+
+.vd-main-toast--success .vd-main-toast__icon {
+  color: var(--app-success);
+}
+
+.vd-main-toast--error .vd-main-toast__icon {
+  color: var(--app-danger);
+}
+
+.vd-main-toast--info .vd-main-toast__icon {
+  color: var(--app-focus);
+}
+
+.vd-main-toast__icon {
+  flex: 0 0 auto;
+}
+
+.vd-main-toast__text {
+  line-height: 1.4;
+  word-break: break-word;
+}
+
+.vd-main-toast__close {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 22px;
+  height: 22px;
+  border: none;
+  border-radius: var(--app-radius-xs);
+  background: transparent;
+  color: var(--app-muted);
+  cursor: pointer;
+}
+
+.vd-main-toast__close:hover {
+  background-color: var(--app-hover);
+  color: var(--app-text-primary);
+}
+
+/* ==========================================================================
+   Animations & Responsive Breakpoints
+   ========================================================================== */
+
+@keyframes vd-pulse-dot {
+  0%,
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.45;
+    transform: scale(0.82);
+  }
+}
+

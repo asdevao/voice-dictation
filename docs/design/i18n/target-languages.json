@@ -1,0 +1,627 @@
+[
+  {
+    "code": "af",
+    "zhLabel": "南非荷兰语",
+    "nativeLabel": "Afrikaans"
+  },
+  {
+    "code": "am",
+    "zhLabel": "阿姆哈拉语",
+    "nativeLabel": "አማርኛ"
+  },
+  {
+    "code": "ar",
+    "zhLabel": "阿拉伯语",
+    "nativeLabel": "العربية"
+  },
+  {
+    "code": "as",
+    "zhLabel": "阿萨姆语",
+    "nativeLabel": "অসমীয়া"
+  },
+  {
+    "code": "az",
+    "zhLabel": "阿塞拜疆语",
+    "nativeLabel": "Azərbaycanca"
+  },
+  {
+    "code": "ba",
+    "zhLabel": "巴什基尔语；巴什卡尔文",
+    "nativeLabel": "Башҡортса"
+  },
+  {
+    "code": "be",
+    "zhLabel": "白俄罗斯语",
+    "nativeLabel": "Беларуская"
+  },
+  {
+    "code": "bg",
+    "zhLabel": "保加利亚语",
+    "nativeLabel": "Български"
+  },
+  {
+    "code": "bn",
+    "zhLabel": "孟加拉语",
+    "nativeLabel": "বাংলা"
+  },
+  {
+    "code": "bo",
+    "zhLabel": "藏语",
+    "nativeLabel": "བོད་ཡིག"
+  },
+  {
+    "code": "bs",
+    "zhLabel": "波斯尼亚语",
+    "nativeLabel": "Bosanski"
+  },
+  {
+    "code": "ca",
+    "zhLabel": "加泰隆语",
+    "nativeLabel": "Català"
+  },
+  {
+    "code": "ceb",
+    "zhLabel": "宿务语",
+    "nativeLabel": "Cebuano"
+  },
+  {
+    "code": "co",
+    "zhLabel": "科西嘉语",
+    "nativeLabel": "Corsu"
+  },
+  {
+    "code": "cs",
+    "zhLabel": "捷克语",
+    "nativeLabel": "Čeština"
+  },
+  {
+    "code": "cy",
+    "zhLabel": "威尔士语",
+    "nativeLabel": "Cymraeg"
+  },
+  {
+    "code": "da",
+    "zhLabel": "丹麦语",
+    "nativeLabel": "Dansk"
+  },
+  {
+    "code": "de",
+    "zhLabel": "德语",
+    "nativeLabel": "Deutsch"
+  },
+  {
+    "code": "dv",
+    "zhLabel": "迪维希语",
+    "nativeLabel": "ދިވެހި"
+  },
+  {
+    "code": "el",
+    "zhLabel": "希腊语",
+    "nativeLabel": "Ελληνικά"
+  },
+  {
+    "code": "en",
+    "zhLabel": "英语",
+    "nativeLabel": "English"
+  },
+  {
+    "code": "eo",
+    "zhLabel": "世界语",
+    "nativeLabel": "Esperanto"
+  },
+  {
+    "code": "es",
+    "zhLabel": "西班牙语",
+    "nativeLabel": "Español"
+  },
+  {
+    "code": "et",
+    "zhLabel": "爱沙尼亚语",
+    "nativeLabel": "Eesti"
+  },
+  {
+    "code": "eu",
+    "zhLabel": "巴斯克语",
+    "nativeLabel": "Euskara"
+  },
+  {
+    "code": "fa",
+    "zhLabel": "波斯语",
+    "nativeLabel": "فارسی"
+  },
+  {
+    "code": "fi",
+    "zhLabel": "芬兰语",
+    "nativeLabel": "Suomi"
+  },
+  {
+    "code": "fj",
+    "zhLabel": "斐济语",
+    "nativeLabel": "Vosa Vakaviti"
+  },
+  {
+    "code": "fr",
+    "zhLabel": "法语",
+    "nativeLabel": "Français"
+  },
+  {
+    "code": "fy",
+    "zhLabel": "弗里西语",
+    "nativeLabel": "Frysk"
+  },
+  {
+    "code": "ga",
+    "zhLabel": "爱尔兰语",
+    "nativeLabel": "Gaeilge"
+  },
+  {
+    "code": "gd",
+    "zhLabel": "苏格兰盖尔语",
+    "nativeLabel": "Gàidhlig"
+  },
+  {
+    "code": "gl",
+    "zhLabel": "加利西亚语",
+    "nativeLabel": "Galego"
+  },
+  {
+    "code": "gu",
+    "zhLabel": "古吉拉特语",
+    "nativeLabel": "ગુજરાતી"
+  },
+  {
+    "code": "ha",
+    "zhLabel": "豪萨语",
+    "nativeLabel": "Hausa"
+  },
+  {
+    "code": "haw",
+    "zhLabel": "夏威夷语",
+    "nativeLabel": "ʻŌlelo Hawaiʻi"
+  },
+  {
+    "code": "he",
+    "zhLabel": "希伯来语",
+    "nativeLabel": "עברית"
+  },
+  {
+    "code": "hi",
+    "zhLabel": "印地语",
+    "nativeLabel": "हिन्दी"
+  },
+  {
+    "code": "hmn",
+    "zhLabel": "苗族语",
+    "nativeLabel": "Hmoob"
+  },
+  {
+    "code": "hr",
+    "zhLabel": "克罗地亚语",
+    "nativeLabel": "Hrvatski"
+  },
+  {
+    "code": "ht",
+    "zhLabel": "海地克里奥尔语",
+    "nativeLabel": "Kreyòl ayisyen"
+  },
+  {
+    "code": "hu",
+    "zhLabel": "匈牙利语",
+    "nativeLabel": "Magyar"
+  },
+  {
+    "code": "hy",
+    "zhLabel": "亚美尼亚语",
+    "nativeLabel": "Հայերեն"
+  },
+  {
+    "code": "id",
+    "zhLabel": "印度尼西亚语",
+    "nativeLabel": "Bahasa Indonesia"
+  },
+  {
+    "code": "ig",
+    "zhLabel": "伊博语",
+    "nativeLabel": "Igbo"
+  },
+  {
+    "code": "is",
+    "zhLabel": "冰岛语",
+    "nativeLabel": "Íslenska"
+  },
+  {
+    "code": "it",
+    "zhLabel": "意大利语",
+    "nativeLabel": "Italiano"
+  },
+  {
+    "code": "iu",
+    "zhLabel": "因纽特语",
+    "nativeLabel": "ᐃᓄᒃᑎᑐᑦ"
+  },
+  {
+    "code": "ja",
+    "zhLabel": "日语",
+    "nativeLabel": "日本語"
+  },
+  {
+    "code": "jw",
+    "zhLabel": "爪哇语",
+    "nativeLabel": "Basa Jawa"
+  },
+  {
+    "code": "ka",
+    "zhLabel": "格鲁吉亚语",
+    "nativeLabel": "ქართული"
+  },
+  {
+    "code": "kk",
+    "zhLabel": "哈萨克语",
+    "nativeLabel": "Қазақша"
+  },
+  {
+    "code": "km",
+    "zhLabel": "高棉语",
+    "nativeLabel": "ខ្មែរ"
+  },
+  {
+    "code": "kn",
+    "zhLabel": "卡纳达语",
+    "nativeLabel": "ಕನ್ನಡ"
+  },
+  {
+    "code": "ko",
+    "zhLabel": "韩语",
+    "nativeLabel": "한국어"
+  },
+  {
+    "code": "ku",
+    "zhLabel": "库尔德语",
+    "nativeLabel": "Kurdî"
+  },
+  {
+    "code": "ky",
+    "zhLabel": "柯尔克孜语",
+    "nativeLabel": "Кыргызча"
+  },
+  {
+    "code": "la",
+    "zhLabel": "拉丁语",
+    "nativeLabel": "Latina"
+  },
+  {
+    "code": "lb",
+    "zhLabel": "卢森堡语",
+    "nativeLabel": "Lëtzebuergesch"
+  },
+  {
+    "code": "lo",
+    "zhLabel": "老挝语",
+    "nativeLabel": "ລາວ"
+  },
+  {
+    "code": "lt",
+    "zhLabel": "立陶宛语",
+    "nativeLabel": "Lietuvių"
+  },
+  {
+    "code": "lv",
+    "zhLabel": "拉脱维亚语",
+    "nativeLabel": "Latviešu"
+  },
+  {
+    "code": "mg",
+    "zhLabel": "马尔加什语",
+    "nativeLabel": "Malagasy"
+  },
+  {
+    "code": "mi",
+    "zhLabel": "毛利语",
+    "nativeLabel": "Te reo Māori"
+  },
+  {
+    "code": "mk",
+    "zhLabel": "马其顿语",
+    "nativeLabel": "Македонски"
+  },
+  {
+    "code": "ml",
+    "zhLabel": "马拉雅拉姆语",
+    "nativeLabel": "മലയാളം"
+  },
+  {
+    "code": "mn",
+    "zhLabel": "蒙古语",
+    "nativeLabel": "Монгол"
+  },
+  {
+    "code": "mr",
+    "zhLabel": "马拉地语",
+    "nativeLabel": "मराठी"
+  },
+  {
+    "code": "ms",
+    "zhLabel": "马来语",
+    "nativeLabel": "Bahasa Melayu"
+  },
+  {
+    "code": "mt",
+    "zhLabel": "马耳他语",
+    "nativeLabel": "Malti"
+  },
+  {
+    "code": "mww",
+    "zhLabel": "白苗语",
+    "nativeLabel": "Hmoob Dawb"
+  },
+  {
+    "code": "my",
+    "zhLabel": "缅甸语",
+    "nativeLabel": "မြန်မာဘာသာ"
+  },
+  {
+    "code": "ne",
+    "zhLabel": "尼泊尔语",
+    "nativeLabel": "नेपाली"
+  },
+  {
+    "code": "nl",
+    "zhLabel": "荷兰语",
+    "nativeLabel": "Nederlands"
+  },
+  {
+    "code": "no",
+    "zhLabel": "挪威语",
+    "nativeLabel": "Norsk"
+  },
+  {
+    "code": "ny",
+    "zhLabel": "齐切瓦语",
+    "nativeLabel": "Chichewa"
+  },
+  {
+    "code": "or",
+    "zhLabel": "奥里亚语",
+    "nativeLabel": "ଓଡ଼ିଆ"
+  },
+  {
+    "code": "otq",
+    "zhLabel": "克雷塔罗奥托米语",
+    "nativeLabel": "Hñähñu"
+  },
+  {
+    "code": "pa",
+    "zhLabel": "旁遮普语",
+    "nativeLabel": "ਪੰਜਾਬੀ"
+  },
+  {
+    "code": "pl",
+    "zhLabel": "波兰语",
+    "nativeLabel": "Polski"
+  },
+  {
+    "code": "prs",
+    "zhLabel": "达里语",
+    "nativeLabel": "دری"
+  },
+  {
+    "code": "ps",
+    "zhLabel": "普什图语",
+    "nativeLabel": "پښتو"
+  },
+  {
+    "code": "pt",
+    "zhLabel": "葡萄牙语",
+    "nativeLabel": "Português"
+  },
+  {
+    "code": "ro",
+    "zhLabel": "罗马尼亚语",
+    "nativeLabel": "Română"
+  },
+  {
+    "code": "ru",
+    "zhLabel": "俄语",
+    "nativeLabel": "Русский"
+  },
+  {
+    "code": "rw",
+    "zhLabel": "卢旺达语",
+    "nativeLabel": "Ikinyarwanda"
+  },
+  {
+    "code": "sd",
+    "zhLabel": "信德语",
+    "nativeLabel": "سنڌي"
+  },
+  {
+    "code": "si",
+    "zhLabel": "僧伽罗语",
+    "nativeLabel": "සිංහල"
+  },
+  {
+    "code": "sk",
+    "zhLabel": "斯洛伐克语",
+    "nativeLabel": "Slovenčina"
+  },
+  {
+    "code": "sl",
+    "zhLabel": "斯洛文尼亚语",
+    "nativeLabel": "Slovenščina"
+  },
+  {
+    "code": "sm",
+    "zhLabel": "萨摩亚语",
+    "nativeLabel": "Gagana Sāmoa"
+  },
+  {
+    "code": "sn",
+    "zhLabel": "修纳语",
+    "nativeLabel": "ChiShona"
+  },
+  {
+    "code": "so",
+    "zhLabel": "索马里语",
+    "nativeLabel": "Soomaali"
+  },
+  {
+    "code": "sq",
+    "zhLabel": "阿尔巴尼亚语",
+    "nativeLabel": "Shqip"
+  },
+  {
+    "code": "sr-Cyrl",
+    "zhLabel": "塞尔维亚语(西里尔文)",
+    "nativeLabel": "Српски"
+  },
+  {
+    "code": "sr-Latn",
+    "zhLabel": "塞尔维亚语(拉丁文)",
+    "nativeLabel": "Srpski"
+  },
+  {
+    "code": "st",
+    "zhLabel": "塞索托语",
+    "nativeLabel": "Sesotho"
+  },
+  {
+    "code": "su",
+    "zhLabel": "巽他语",
+    "nativeLabel": "Basa Sunda"
+  },
+  {
+    "code": "sv",
+    "zhLabel": "瑞典语",
+    "nativeLabel": "Svenska"
+  },
+  {
+    "code": "sw",
+    "zhLabel": "斯瓦希里语",
+    "nativeLabel": "Kiswahili"
+  },
+  {
+    "code": "ta",
+    "zhLabel": "泰米尔语",
+    "nativeLabel": "தமிழ்"
+  },
+  {
+    "code": "te",
+    "zhLabel": "泰卢固语",
+    "nativeLabel": "తెలుగు"
+  },
+  {
+    "code": "tg",
+    "zhLabel": "塔吉克语",
+    "nativeLabel": "Тоҷикӣ"
+  },
+  {
+    "code": "th",
+    "zhLabel": "泰语",
+    "nativeLabel": "ไทย"
+  },
+  {
+    "code": "ti",
+    "zhLabel": "提格利尼亚语",
+    "nativeLabel": "ትግርኛ"
+  },
+  {
+    "code": "tk",
+    "zhLabel": "土库曼语",
+    "nativeLabel": "Türkmençe"
+  },
+  {
+    "code": "tl",
+    "zhLabel": "菲律宾语",
+    "nativeLabel": "Filipino"
+  },
+  {
+    "code": "tlh",
+    "zhLabel": "克林贡语",
+    "nativeLabel": "tlhIngan Hol"
+  },
+  {
+    "code": "to",
+    "zhLabel": "汤加语",
+    "nativeLabel": "Lea fakatonga"
+  },
+  {
+    "code": "tr",
+    "zhLabel": "土耳其语",
+    "nativeLabel": "Türkçe"
+  },
+  {
+    "code": "tt",
+    "zhLabel": "鞑靼语",
+    "nativeLabel": "Татарча"
+  },
+  {
+    "code": "ty",
+    "zhLabel": "塔希提语",
+    "nativeLabel": "Reo Tahiti"
+  },
+  {
+    "code": "ug",
+    "zhLabel": "维语",
+    "nativeLabel": "ئۇيغۇرچە"
+  },
+  {
+    "code": "uk",
+    "zhLabel": "乌克兰语",
+    "nativeLabel": "Українська"
+  },
+  {
+    "code": "ur",
+    "zhLabel": "乌尔都语",
+    "nativeLabel": "اردو"
+  },
+  {
+    "code": "uz",
+    "zhLabel": "乌兹别克语",
+    "nativeLabel": "Oʻzbekcha"
+  },
+  {
+    "code": "vi",
+    "zhLabel": "越南语",
+    "nativeLabel": "Tiếng Việt"
+  },
+  {
+    "code": "xh",
+    "zhLabel": "南非科萨语",
+    "nativeLabel": "isiXhosa"
+  },
+  {
+    "code": "yi",
+    "zhLabel": "意第绪语",
+    "nativeLabel": "ייִדיש"
+  },
+  {
+    "code": "yo",
+    "zhLabel": "约鲁巴语",
+    "nativeLabel": "Yorùbá"
+  },
+  {
+    "code": "yua",
+    "zhLabel": "尤卡坦玛雅语",
+    "nativeLabel": "Maaya t’aan"
+  },
+  {
+    "code": "yue",
+    "zhLabel": "粤语",
+    "nativeLabel": "粵語"
+  },
+  {
+    "code": "zh-CHS",
+    "zhLabel": "中文",
+    "nativeLabel": "简体中文"
+  },
+  {
+    "code": "zh-CHT",
+    "zhLabel": "繁体中文",
+    "nativeLabel": "繁體中文"
+  },
+  {
+    "code": "zu",
+    "zhLabel": "南非祖鲁语",
+    "nativeLabel": "isiZulu"
+  }
+]

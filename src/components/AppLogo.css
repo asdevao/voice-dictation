@@ -1,0 +1,39 @@
+.vd-app-logo {
+  display: inline-block;
+  flex-shrink: 0;
+  color: var(--app-text-primary);
+}
+
+.vd-app-logo__frame {
+  fill: var(--app-surface-elevated);
+  stroke: var(--app-border-strong);
+  stroke-width: 1;
+}
+
+.vd-app-logo__capsule {
+  fill: currentColor;
+}
+
+.vd-app-logo__wave-outer {
+  opacity: 0.55;
+}
+
+.vd-app-logo--accent .vd-app-logo__frame {
+  fill: color-mix(in srgb, var(--app-focus) 11%, var(--app-surface-card));
+  stroke: color-mix(in srgb, var(--app-focus) 28%, var(--app-border));
+}
+
+.vd-app-logo--accent .vd-app-logo__capsule {
+  fill: var(--app-focus);
+}
+
+.vd-app-logo--accent .vd-app-logo__wave-outer {
+  stroke: var(--app-focus);
+  opacity: 0.72;
+}
+
+.vd-app-logo--mono .vd-app-logo__frame {
+  fill: transparent;
+  stroke: currentColor;
+  stroke-opacity: 0.2;
+}

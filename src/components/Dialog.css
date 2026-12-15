@@ -1,0 +1,126 @@
+.vd-dialog__backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  background-color: var(--app-mask);
+  backdrop-filter: blur(4px);
+  animation: vd-dialog-fade-in 0.16s ease-out;
+}
+
+.vd-dialog__panel {
+  display: flex;
+  flex-direction: column;
+  max-height: calc(100vh - 40px);
+  border: 1px solid var(--app-border);
+  border-radius: var(--app-radius-lg);
+  background-color: var(--app-surface-card);
+  color: var(--app-text-primary);
+  box-shadow: var(--app-shadow-dialog);
+  outline: none;
+  overflow: hidden;
+  animation: vd-dialog-scale-in 0.18s cubic-bezier(0.25, 1, 0.5, 1);
+}
+
+.vd-dialog__panel--sm {
+  width: min(380px, 100%);
+}
+
+.vd-dialog__panel--md {
+  width: min(500px, 100%);
+}
+
+.vd-dialog__panel--lg {
+  width: min(680px, 100%);
+}
+
+.vd-dialog__header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 18px 20px 12px;
+}
+
+.vd-dialog__headings {
+  min-width: 0;
+  flex: 1 1 auto;
+}
+
+.vd-dialog__title {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 1.35;
+  color: var(--app-text-primary);
+}
+
+.vd-dialog__description {
+  margin: 4px 0 0;
+  font-size: 13px;
+  line-height: 1.45;
+  color: var(--app-muted);
+}
+
+.vd-dialog__close {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  border: none;
+  border-radius: var(--app-radius-xs);
+  background: transparent;
+  color: var(--app-muted);
+  flex-shrink: 0;
+  transition:
+    background-color var(--app-motion-fast) ease,
+    color var(--app-motion-fast) ease;
+}
+
+.vd-dialog__close:hover {
+  background-color: var(--app-hover);
+  color: var(--app-text-primary);
+}
+
+.vd-dialog__body {
+  padding: 4px 20px 18px;
+  overflow-y: auto;
+  font-size: 13px;
+  line-height: 1.55;
+  color: var(--app-text-secondary);
+}
+
+.vd-dialog__footer {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 8px;
+  padding: 12px 20px 16px;
+  border-top: 1px solid var(--app-border);
+  background-color: var(--app-surface-muted);
+}
+
+@keyframes vd-dialog-fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes vd-dialog-scale-in {
+  from {
+    opacity: 0;
+    transform: translateY(6px) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}

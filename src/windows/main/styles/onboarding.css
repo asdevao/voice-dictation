@@ -1,0 +1,562 @@
+/* ==========================================================================
+   Main window · first-run onboarding (spec §6.5)
+
+   A solid 880 × 600 stage centred in the window under the title bar. Every element
+   of a step is positioned against the stage, so the title, the card, the dots and
+   the bottom buttons keep their place between the three steps.
+   ========================================================================== */
+
+.vd-onboarding-overlay {
+  /* Colour roles of the original onboarding theme, mapped onto the app tokens. */
+  --onboarding-text: var(--app-text-primary);
+  --onboarding-text-secondary: var(--app-text-secondary);
+  --onboarding-muted: var(--app-text-muted);
+  --onboarding-subtle: var(--app-subtle);
+  --onboarding-window-background: var(--app-shell);
+  --onboarding-surface: var(--app-surface-card);
+  --onboarding-border: var(--app-border);
+  --onboarding-border-strong: var(--app-border-strong);
+  --onboarding-hover: var(--app-hover);
+  --onboarding-primary: var(--app-primary);
+  --onboarding-primary-text: var(--app-primary-text);
+  --onboarding-control-active: var(--app-control-active);
+
+  position: absolute;
+  inset: 46px 0 0 0;
+  z-index: 40;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  background: var(--app-onboarding-stage);
+  color: var(--onboarding-text);
+  user-select: none;
+}
+
+/* The stage: 880 × 600 like the original guide window, capped to the free area.
+   Structured as a 3-part column (scrollable body, fixed step dots, fixed actions)
+   so content overflow only scrolls the body while dots and actions stay visible. */
+.vd-onboarding__stage {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  width: min(880px, 100%);
+  height: min(600px, 100%);
+  padding-bottom: 48px;
+  overflow: hidden;
+  border-radius: 20px;
+  background: var(--onboarding-window-background);
+  box-shadow: inset 0 0 0 1px rgba(223, 227, 232, 0.76);
+}
+
+:root[data-theme='dark'] .vd-onboarding__stage {
+  box-shadow: inset 0 0 0 1px var(--app-border-subtle);
+}
+
+/* Scrollable step content area above the step dots (396 px at full stage size,
+   matching the original top: 396px dot placement while shrinking safely below). */
+.vd-onboarding__body {
+  position: relative;
+  flex: 0 1 396px;
+  min-height: 0;
+  width: 100%;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+/*
+ * The steps 2 and 3 are layers over the step body, so that they have a real box
+ * and can be measured and tested; only their own cards take pointer events, the
+ * other body parts (title row, hint) stay reachable. The step-1 section is the
+ * microphone card itself and keeps its own geometry.
+ */
+.vd-onboarding__body > section:not(.vd-onboarding__mic-card) {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.vd-onboarding__body > section:not(.vd-onboarding__mic-card) > * {
+  pointer-events: auto;
+}
+
+/* --------------------------------------------------------------------------
+   Title row
+   -------------------------------------------------------------------------- */
+
+.vd-onboarding__title-row {
+  position: absolute;
+  top: 36px;
+  left: 0;
+  right: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  height: 32px;
+  white-space: nowrap;
+}
+
+/* Step 1 shows the title alone. */
+.vd-onboarding__title-row--mic {
+  top: 42px;
+}
+
+.vd-onboarding__title {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 600;
+  line-height: 24px;
+  color: var(--onboarding-text);
+}
+
+.vd-onboarding__skip {
+  position: absolute;
+  top: 0;
+  right: 32px;
+  height: 32px;
+  padding: 0 4px;
+  border: 0;
+  background: none;
+  color: var(--onboarding-text-secondary);
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 400;
+  line-height: 18px;
+  cursor: pointer;
+  transition: opacity 0.12s ease;
+}
+
+.vd-onboarding__skip:hover {
+  opacity: 0.8;
+}
+
+/* Language button of step 3 (104 × 32) */
+.vd-onboarding__lang {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  box-sizing: border-box;
+  width: 104px;
+  height: 32px;
+  padding: 0 8px;
+  border: 1px solid var(--onboarding-border-strong);
+  border-radius: var(--app-radius-sm);
+  background: var(--onboarding-surface);
+  color: var(--onboarding-text);
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 18px;
+  cursor: pointer;
+  transition: background-color 0.12s ease;
+}
+
+.vd-onboarding__lang:hover {
+  background: var(--onboarding-hover);
+}
+
+.vd-onboarding__lang > svg {
+  flex: none;
+  width: 14px;
+  height: 14px;
+  color: var(--onboarding-muted);
+}
+
+.vd-onboarding__lang-label {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* --------------------------------------------------------------------------
+   Cards
+   -------------------------------------------------------------------------- */
+
+/* Sample text of step 2 and prompt text of step 3 (350 × 121). */
+.vd-onboarding__card {
+  position: absolute;
+  top: 100px;
+  left: 50%;
+  transform: translateX(-50%);
+  box-sizing: border-box;
+  width: 350px;
+  max-width: calc(100% - 32px);
+  height: 121px;
+  padding: 20px;
+  overflow: hidden;
+  border: 1px solid var(--onboarding-border);
+  border-radius: 20px;
+  background: var(--onboarding-surface);
+  color: var(--onboarding-muted);
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 22px;
+}
+
+.vd-onboarding__card p {
+  display: -webkit-box;
+  margin: 0;
+  overflow: hidden;
+  overflow-wrap: anywhere;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+}
+
+/* Microphone card of step 1 (460 wide, 264 to 284 high). The card itself does
+   not scroll; its inner area does, as in the original guide. */
+.vd-onboarding__mic-card {
+  position: absolute;
+  top: 100px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+  width: 460px;
+  max-width: calc(100% - 32px);
+  min-height: 264px;
+  max-height: 284px;
+  overflow: hidden;
+  border: 1px solid var(--onboarding-border);
+  border-radius: var(--app-radius-lg);
+  background: var(--onboarding-surface);
+}
+
+.vd-onboarding__mic-scroll {
+  flex: 1 1 auto;
+  min-height: 0;
+  box-sizing: border-box;
+  padding: 14px 18px 10px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+/* Remove redundant vertical padding inside the onboarding mic card so the idle
+   state fits inside the 284 px card without scrolling (without changing font size
+   or line height). Taller states (playback bar, warnings) scroll cleanly inside. */
+.vd-onboarding__mic-scroll .vd-mic-test--onboarding {
+  padding: 12px 12px 4px;
+}
+
+.vd-onboarding__mic-scroll .vd-mic-test--onboarding .vd-mic-test__hint {
+  margin-top: 8px;
+}
+
+/* Top padding of the microphone card, drawn above the scrolled content so that
+   a scrolled-out control does not show as a line under the card border. The
+   padding area is empty while the card is not scrolled. */
+.vd-onboarding__mic-card::after {
+  content: '';
+  position: absolute;
+  top: 1px;
+  right: 1px;
+  left: 1px;
+  height: 14px;
+  border-radius: var(--app-radius-lg) var(--app-radius-lg) 0 0;
+  background: linear-gradient(to bottom, var(--onboarding-surface) 60%, transparent);
+  pointer-events: none;
+}
+
+.vd-onboarding__device {
+  display: grid;
+  /* The label column is 44 px for the Chinese label and grows for longer labels. */
+  grid-template-columns: max-content minmax(0, 1fr) 28px;
+  align-items: center;
+  gap: 8px;
+  color: var(--onboarding-text-secondary);
+  font-size: 12px;
+  line-height: 18px;
+}
+
+.vd-onboarding__device > label {
+  min-width: 44px;
+}
+
+.vd-onboarding__refresh {
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  border: 0;
+  border-radius: 7px;
+  background: transparent;
+  color: var(--onboarding-muted);
+  cursor: pointer;
+  transition: background-color 0.12s ease;
+}
+
+.vd-onboarding__refresh:hover {
+  background: var(--onboarding-hover);
+}
+
+.vd-onboarding__refresh > svg {
+  width: 14px;
+  height: 14px;
+}
+
+.vd-onboarding__refresh[aria-busy='true'] > svg {
+  animation: vd-onboarding-spin 0.9s linear infinite;
+}
+
+.vd-onboarding__error {
+  margin: 12px 0 0;
+  color: var(--app-danger);
+  font-size: 11px;
+  line-height: 18px;
+}
+
+/* Result card of step 3 (384 × 99): recognised text and its translation. */
+.vd-onboarding__result {
+  position: absolute;
+  top: 100px;
+  left: 50%;
+  transform: translateX(-50%);
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  width: 384px;
+  max-width: calc(100% - 32px);
+  height: 99px;
+  padding: 16px;
+  overflow: hidden;
+  border: 1px solid var(--onboarding-border);
+  border-radius: var(--app-radius-lg);
+  background: var(--onboarding-surface);
+}
+
+.vd-onboarding__result-source {
+  padding-left: 12px;
+  overflow: hidden;
+  border-left: 1px solid var(--onboarding-border-strong);
+  color: var(--onboarding-muted);
+  font-size: 12px;
+  line-height: 18px;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.vd-onboarding__result-output {
+  display: -webkit-box;
+  height: 40px;
+  overflow: hidden;
+  overflow-wrap: anywhere;
+  color: var(--onboarding-text-secondary);
+  font-size: 12px;
+  line-height: 18px;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+}
+
+/* --------------------------------------------------------------------------
+   Hint area: the physical keys and one line of text
+   -------------------------------------------------------------------------- */
+
+.vd-onboarding__hint {
+  position: absolute;
+  top: 254px;
+  left: 0;
+  right: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 11px;
+}
+
+.vd-onboarding__hint--low {
+  top: 267px;
+}
+
+/* The keycap group is a button: clicking it does what the keys do. */
+.vd-onboarding__keybtn {
+  display: inline-flex;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+
+.vd-onboarding__keybtn:focus-visible {
+  outline: 2px solid var(--app-focus);
+  outline-offset: 6px;
+  border-radius: 12px;
+}
+
+.vd-onboarding__hint-text {
+  margin: 0;
+  color: var(--onboarding-text-secondary);
+  font-size: 13px;
+  font-weight: 400;
+  line-height: 20px;
+  text-align: center;
+}
+
+.vd-onboarding__alert {
+  margin: 0;
+  color: var(--app-danger);
+  font-size: 12px;
+  line-height: 18px;
+  text-align: center;
+}
+
+/* --------------------------------------------------------------------------
+   Step dots and bottom buttons
+   -------------------------------------------------------------------------- */
+
+.vd-onboarding__dots {
+  flex: 0 0 auto;
+  display: flex;
+  justify-content: center;
+  gap: 6px;
+}
+
+.vd-onboarding__dot {
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: var(--onboarding-subtle);
+}
+
+.vd-onboarding__dot.is-current {
+  background: var(--onboarding-text-secondary);
+}
+
+.vd-onboarding__actions {
+  flex: 0 0 auto;
+  margin-top: auto;
+  padding-top: 16px;
+  z-index: 3;
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+}
+
+.vd-onboarding__btn {
+  box-sizing: border-box;
+  /* 132 px for the Chinese labels; a longer English label may widen the button. */
+  min-width: 132px;
+  height: 36px;
+  padding: 0 14px;
+  border-radius: 9px;
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 20px;
+  white-space: nowrap;
+  cursor: pointer;
+  transition:
+    background-color 0.12s ease,
+    color 0.12s ease;
+}
+
+.vd-onboarding__btn:focus-visible {
+  outline: 2px solid var(--app-focus);
+  outline-offset: 2px;
+}
+
+.vd-onboarding__btn--secondary {
+  border: 0.5px solid var(--onboarding-border-strong);
+  background: var(--onboarding-surface);
+  color: var(--onboarding-text-secondary);
+}
+
+.vd-onboarding__btn--secondary:hover {
+  background: var(--onboarding-hover);
+}
+
+.vd-onboarding__btn--primary {
+  border: 0;
+  background: var(--onboarding-primary);
+  color: var(--onboarding-primary-text);
+}
+
+.vd-onboarding__btn--primary:hover {
+  background: color-mix(in srgb, var(--onboarding-primary) 88%, var(--onboarding-primary-text));
+}
+
+.vd-onboarding__btn--primary:disabled {
+  background: var(--onboarding-control-active);
+  color: var(--onboarding-muted);
+  cursor: default;
+}
+
+@keyframes vd-onboarding-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* Fallback layout when the window is smaller than the 880 × 600 stage (spec §6.5.6).
+   The body scrolls in static flow while the step dots and action buttons stay fixed. */
+@media (max-width: 879px), (max-height: 599px) {
+  .vd-onboarding__stage,
+  :root[data-theme='dark'] .vd-onboarding__stage {
+    width: 100%;
+    height: 100%;
+    gap: 12px;
+    padding-bottom: 12px;
+    border-radius: 0;
+    box-shadow: none;
+  }
+
+  .vd-onboarding__body {
+    flex: 1 1 auto;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 16px;
+    padding: 42px 16px 12px;
+  }
+
+  .vd-onboarding__body > section:not(.vd-onboarding__mic-card) {
+    position: static;
+    display: flex;
+    justify-content: center;
+    width: 100%;
+    pointer-events: auto;
+  }
+
+  .vd-onboarding__title-row,
+  .vd-onboarding__title-row--mic {
+    position: relative;
+    top: auto;
+    right: auto;
+    left: auto;
+    flex: none;
+    width: 100%;
+  }
+
+  .vd-onboarding__skip {
+    right: 16px;
+  }
+
+  .vd-onboarding__card,
+  .vd-onboarding__result,
+  .vd-onboarding__mic-card {
+    position: static;
+    top: auto;
+    left: auto;
+    flex: none;
+    max-width: 100%;
+    transform: none;
+  }
+
+  .vd-onboarding__hint,
+  .vd-onboarding__hint--low {
+    position: static;
+    top: auto;
+    right: auto;
+    left: auto;
+    flex: none;
+    width: 100%;
+  }
+
+  .vd-onboarding__actions {
+    margin-top: 0;
+    padding-top: 0;
+  }
+}

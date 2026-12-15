@@ -1,0 +1,344 @@
+/* ============================================================
+ * Language picker window (src/windows/language-picker)
+ * Fills the whole window: a 40 px search bar on top and a
+ * scrollable three-column grid below. Follows the light / dark theme.
+ * ============================================================ */
+
+:root[data-window='language-picker'],
+:root[data-window='language-picker'] body,
+:root[data-window='language-picker'] #root {
+  width: 100%;
+  min-width: 0;
+  height: 100%;
+  min-height: 0;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  background: transparent !important;
+}
+
+.vd-window-language-picker {
+  display: block;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  color-scheme: inherit;
+}
+
+.vd-lang-panel {
+  position: relative;
+  display: grid;
+  width: 100%;
+  height: 100%;
+  grid-template-rows: 40px minmax(0, 1fr);
+  overflow: hidden;
+  border: 1px solid var(--vd-divider-2);
+  border-radius: var(--app-radius-sm);
+  color: var(--vd-text-1);
+  background: var(--vd-bg-3);
+  box-shadow: 0 6px 30px color-mix(in srgb, var(--vd-mask) 18%, transparent);
+  font-family: 'Noto Sans SC', 'PingFang SC', system-ui, sans-serif;
+}
+
+.vd-lang-panel :where(button, input):focus,
+.vd-lang-panel :where(button, input):focus-visible {
+  outline: 0 !important;
+  box-shadow: none !important;
+}
+
+/* ------------------------------------------------------------
+ * Search bar
+ * ------------------------------------------------------------ */
+
+.vd-lang-search {
+  display: grid;
+  grid-template-columns: 16px minmax(0, 1fr);
+  align-items: center;
+  gap: 8px;
+  height: 40px;
+  padding: 0 12px;
+  border-bottom: 1px solid var(--vd-divider-2);
+  color: var(--vd-text-4);
+  cursor: text;
+}
+
+.vd-lang-search__icon {
+  flex: none;
+  color: inherit;
+}
+
+.vd-lang-search input {
+  width: 100%;
+  min-width: 0;
+  height: 38px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  outline: 0;
+  color: var(--vd-text-1);
+  background: transparent;
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 400;
+  line-height: normal;
+  cursor: text;
+}
+
+.vd-lang-search input::placeholder {
+  color: var(--vd-text-4);
+  opacity: 1;
+}
+
+.vd-lang-search input::-webkit-search-cancel-button,
+.vd-lang-search input::-webkit-search-decoration {
+  -webkit-appearance: none;
+  appearance: none;
+}
+
+/* ------------------------------------------------------------
+ * Scroll area
+ * ------------------------------------------------------------ */
+
+.vd-lang-scroll {
+  min-height: 0;
+  padding: 17px 13px 18px 10px;
+  overflow: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  scrollbar-color: var(--vd-text-5) transparent;
+}
+
+.vd-lang-scroll::-webkit-scrollbar {
+  width: 5px;
+  height: 5px;
+}
+
+.vd-lang-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.vd-lang-scroll::-webkit-scrollbar-thumb {
+  border-radius: 999px;
+  background: var(--vd-text-5);
+}
+
+/* ------------------------------------------------------------
+ * Sections and groups
+ * ------------------------------------------------------------ */
+
+.vd-lang-section--all {
+  margin-top: 10px;
+  padding-top: 10px;
+  border-top: 1px solid var(--vd-divider-1);
+}
+
+.vd-lang-section--all:first-child {
+  margin-top: 0;
+  padding-top: 0;
+  border-top: 0;
+}
+
+.vd-lang-section__title,
+.vd-lang-group__title {
+  margin: 0;
+  color: var(--vd-text-3);
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 400;
+  line-height: 18px;
+}
+
+.vd-lang-section__title {
+  padding: 0 7px 4px;
+}
+
+.vd-lang-group__title {
+  padding: 0 9px 2px;
+}
+
+.vd-lang-group + .vd-lang-group {
+  margin-top: 8px;
+}
+
+.vd-lang-group {
+  scroll-margin-top: 8px;
+}
+
+.vd-lang-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+/* ------------------------------------------------------------
+ * Option cell: native name on top, second name below
+ * ------------------------------------------------------------ */
+
+.vd-lang-option {
+  display: grid;
+  min-height: 46px;
+  grid-template-columns: minmax(0, 1fr) 16px;
+  align-items: center;
+  gap: 4px;
+  padding: 5px 9px 5px 8px;
+  border: 0;
+  border-radius: 8px;
+  color: var(--vd-text-1);
+  background: transparent;
+  font-family: inherit;
+  text-align: left;
+  transition: background-color 0.11s ease;
+}
+
+.vd-lang-option:hover,
+.vd-lang-option:focus-visible {
+  background: var(--vd-hover);
+}
+
+.vd-lang-option--selected,
+.vd-lang-option--selected:hover,
+.vd-lang-option--selected:focus-visible {
+  background: var(--vd-label-2);
+}
+
+.vd-lang-option__copy {
+  display: grid;
+  min-width: 0;
+}
+
+.vd-lang-option__copy strong,
+.vd-lang-option__copy small {
+  display: block;
+  min-width: 0;
+  overflow: hidden;
+  font-weight: 400;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.vd-lang-option__copy strong {
+  color: inherit;
+  font-family: inherit;
+  font-size: 12px;
+  line-height: 18px;
+}
+
+.vd-lang-option__copy small {
+  color: var(--vd-text-3);
+  font-family: inherit;
+  font-size: 10px;
+  line-height: 15px;
+}
+
+.vd-lang-option__check {
+  display: inline-flex;
+  box-sizing: border-box;
+  align-items: center;
+  justify-content: center;
+  width: 16px;
+  height: 16px;
+  padding: 3px;
+  border-radius: 50%;
+  color: var(--vd-text-opposite);
+  background: var(--vd-brand-ink);
+  fill: none;
+  stroke: var(--vd-text-opposite);
+}
+
+/* ------------------------------------------------------------
+ * Empty state
+ * ------------------------------------------------------------ */
+
+.vd-lang-empty {
+  display: grid;
+  min-height: 180px;
+  place-items: center;
+  color: var(--vd-text-3);
+  font-family: inherit;
+  font-size: 12px;
+  line-height: 18px;
+}
+
+/* ------------------------------------------------------------
+ * Alphabet index rail
+ * ------------------------------------------------------------ */
+
+.vd-lang-rail {
+  position: absolute;
+  z-index: 2;
+  top: 159px;
+  right: 10px;
+  bottom: 18px;
+  display: flex;
+  width: 13px;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.vd-lang-rail__btn {
+  display: flex;
+  width: 13px;
+  height: 13px;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 3px;
+  color: var(--vd-text-3);
+  background: transparent;
+  font-family: inherit;
+  font-size: 10px;
+  font-weight: 400;
+  line-height: 13px;
+  transition: color 0.11s ease;
+}
+
+.vd-lang-rail__btn:hover,
+.vd-lang-rail__btn:focus-visible,
+.vd-lang-rail__btn--active {
+  color: var(--app-warning);
+}
+
+.vd-lang-rail__btn--active {
+  font-weight: 600;
+}
+
+/* ------------------------------------------------------------
+ * Responsive
+ * ------------------------------------------------------------ */
+
+@media (max-width: 400px) {
+  .vd-lang-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 280px) {
+  .vd-lang-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-height: 450px) {
+  .vd-lang-rail {
+    top: 48px;
+    overflow-y: auto;
+    scrollbar-width: none;
+  }
+
+  .vd-lang-rail::-webkit-scrollbar {
+    display: none;
+    width: 0;
+    height: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .vd-lang-option,
+  .vd-lang-rail__btn {
+    transition: none !important;
+  }
+}

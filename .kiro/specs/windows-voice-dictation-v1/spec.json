@@ -1,0 +1,14 @@
+{
+  "feature": "windows-voice-dictation-v1",
+  "project": "voice-dictation",
+  "language": "zh-CN",
+  "created_at": "2026-12-12T15:56:00Z",
+  "updated_at": "2026-12-12T16:05:00Z",
+  "phase": "design",
+  "approvals": {
+    "requirements": null,
+    "design": null,
+    "tasks": null
+  },
+  "change_requests": []
+}

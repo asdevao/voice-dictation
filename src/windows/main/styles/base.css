@@ -1,0 +1,301 @@
+/* ==========================================================================
+   Main window · base layer
+   Scrollbars (spec §2 global rules), the page header shared by the history,
+   usage and dictionary pages (§3.0.1), header icon buttons (§3.0.2) and the
+   segmented tabs used for filters (§3.0.3).
+   ========================================================================== */
+
+.vd-window-main {
+  --vd-scrollbar-size: 6px;
+  --vd-scrollbar-thumb: rgba(88, 94, 103, 0.28);
+  --vd-scrollbar-thumb-hover: rgba(88, 94, 103, 0.48);
+
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  height: 100%;
+  min-width: 0;
+  min-height: 0;
+  overflow: hidden;
+  background-color: var(--app-surface-page);
+  color: var(--app-text);
+}
+
+:root[data-theme='dark'] .vd-window-main {
+  --vd-scrollbar-thumb: rgba(207, 211, 218, 0.22);
+  --vd-scrollbar-thumb-hover: rgba(207, 211, 218, 0.38);
+}
+
+.vd-window-main ::-webkit-scrollbar {
+  width: var(--vd-scrollbar-size);
+  height: var(--vd-scrollbar-size);
+}
+
+.vd-window-main ::-webkit-scrollbar-track,
+.vd-window-main ::-webkit-scrollbar-corner {
+  background: transparent;
+}
+
+.vd-window-main ::-webkit-scrollbar-thumb {
+  background: var(--vd-scrollbar-thumb);
+  background-clip: padding-box;
+}
+
+.vd-window-main ::-webkit-scrollbar-thumb:hover {
+  background: var(--vd-scrollbar-thumb-hover);
+  background-clip: padding-box;
+}
+
+/* Engines without the pseudo-element scrollbar (Firefox). */
+@supports not selector(::-webkit-scrollbar) {
+  .vd-window-main * {
+    scrollbar-width: thin;
+    scrollbar-color: var(--vd-scrollbar-thumb) transparent;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   Loading state
+   -------------------------------------------------------------------------- */
+
+.vd-main-loading {
+  display: grid;
+  flex: 1 1 auto;
+  place-items: center;
+  min-height: 0;
+  color: var(--app-muted);
+  font-size: 13px;
+  line-height: 18px;
+}
+
+/* --------------------------------------------------------------------------
+   Shared page header (§3.0.1)
+   -------------------------------------------------------------------------- */
+
+.vd-pg {
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  min-height: 0;
+  min-width: 0;
+  padding: 33px 65px 0;
+}
+
+.vd-pg__head {
+  flex: 0 0 auto;
+  width: 100%;
+}
+
+.vd-pg__title-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  width: 100%;
+  height: 40px;
+}
+
+.vd-pg__title-group {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+
+.vd-pg__title {
+  margin: 0;
+  overflow: hidden;
+  color: var(--app-text);
+  font-size: 22px;
+  font-weight: 600;
+  line-height: 32px;
+  letter-spacing: -0.02em;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+/* The usage page uses a tighter title (20px / 700). */
+.vd-pg__title--usage {
+  font-size: 20px;
+  font-weight: 700;
+  line-height: 20px;
+}
+
+.vd-pg__toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  width: 100%;
+  height: 36px;
+  margin-top: 16px;
+}
+
+.vd-pg__actions {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  height: 32px;
+  min-width: 48px;
+}
+
+/* --------------------------------------------------------------------------
+   Header icon buttons (§3.0.2)
+   -------------------------------------------------------------------------- */
+
+.vd-ico-btn {
+  position: relative;
+  display: grid;
+  flex: 0 0 16px;
+  place-items: center;
+  width: 16px;
+  height: 16px;
+  padding: 0;
+  border: 0;
+  border-radius: 7px;
+  color: var(--vd-text-3);
+  background: transparent;
+  cursor: pointer;
+  transition:
+    background-color 0.12s ease,
+    transform 0.12s ease;
+}
+
+/* The drawn button is 16px; the hit area grows to 32px. */
+.vd-ico-btn::before {
+  position: absolute;
+  inset: -8px;
+  content: '';
+}
+
+.vd-ico-btn > svg {
+  width: 16px;
+  height: 16px;
+}
+
+.vd-ico-btn:hover,
+.vd-ico-btn.is-active {
+  background: #f5f6f7;
+}
+
+.vd-ico-btn:active {
+  transform: scale(0.92);
+}
+
+:root[data-theme='dark'] .vd-ico-btn:hover,
+:root[data-theme='dark'] .vd-ico-btn.is-active {
+  color: var(--app-text);
+  background: var(--app-hover);
+}
+
+/* --------------------------------------------------------------------------
+   Segmented tabs (§3.0.3)
+   -------------------------------------------------------------------------- */
+
+.vd-seg {
+  display: grid;
+  flex: 0 1 261px;
+  grid-template-columns: repeat(var(--vd-seg-count, 3), minmax(0, 1fr));
+  box-sizing: border-box;
+  width: min(261px, 100%);
+  height: 36px;
+  padding: 2px;
+  border-radius: 10px;
+  background: #f5f6f7;
+}
+
+.vd-seg__btn {
+  height: 32px;
+  padding: 0 8px;
+  overflow: hidden;
+  border: 0;
+  border-radius: 8px;
+  color: #6f7278;
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 18px;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  background: transparent;
+  cursor: pointer;
+  transition:
+    color 0.12s ease,
+    background-color 0.12s ease,
+    box-shadow 0.12s ease,
+    transform 0.12s ease;
+}
+
+.vd-seg__btn:hover:not(.is-active) {
+  color: #626469;
+  background: rgba(255, 255, 255, 0.55);
+}
+
+.vd-seg__btn.is-active {
+  color: var(--app-text);
+  background: #fff;
+  box-shadow:
+    0 1px 3px rgba(31, 35, 42, 0.08),
+    0 0 0 0.5px rgba(23, 24, 26, 0.04);
+}
+
+.vd-seg__btn:active {
+  transform: scale(0.98);
+}
+
+:root[data-theme='dark'] .vd-seg {
+  background: var(--app-surface-muted);
+}
+
+:root[data-theme='dark'] .vd-seg__btn {
+  color: var(--app-text-muted);
+}
+
+:root[data-theme='dark'] .vd-seg__btn:hover:not(.is-active) {
+  color: var(--app-text-primary);
+  background: var(--app-surface-elevated);
+}
+
+:root[data-theme='dark'] .vd-seg__btn.is-active {
+  color: var(--app-text-primary);
+  background: var(--app-surface-card);
+  box-shadow: inset 0 0 0 1px var(--app-border-subtle);
+}
+
+/* --------------------------------------------------------------------------
+   Shared keyframes and motion preference
+   -------------------------------------------------------------------------- */
+
+@keyframes vd-pulse-dot {
+  0%,
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+
+  50% {
+    opacity: 0.45;
+    transform: scale(0.82);
+  }
+}
+
+@keyframes vd-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.vd-spin {
+  animation: vd-spin 0.8s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .vd-window-main *,
+  .vd-window-main *::before,
+  .vd-window-main *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

@@ -1,0 +1,1189 @@
+/* ==========================================================================
+   Main window · Dictionary page (spec §3.5)
+   §3.5.2 container and header, §3.5.3 filters, search and more menu,
+   §3.5.4 list, §3.5.5 selection and batch mode, §3.5.6 add / import dialog.
+   The page frame, segmented tabs, drop-down menu and batch toolbar live in
+   pages.css and history.css.
+   ========================================================================== */
+
+.vd-dict {
+  --vd-dict-accent: #ec9e02;
+
+  overflow: hidden;
+}
+
+/* --------------------------------------------------------------------------
+   §3.5.2 Title row
+   -------------------------------------------------------------------------- */
+
+.vd-dict__heading {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+
+.vd-dict__tip {
+  position: relative;
+  display: grid;
+  flex: 0 0 20px;
+  place-items: center;
+  width: 20px;
+  height: 20px;
+}
+
+.vd-dict__tip-btn {
+  display: grid;
+  place-items: center;
+  width: 20px;
+  height: 20px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: #939599;
+  cursor: pointer;
+  transition: color 0.12s ease;
+}
+
+.vd-dict__tip-btn > svg {
+  width: 16px;
+  height: 16px;
+  stroke-width: 1.8;
+}
+
+.vd-dict__tip-btn:hover {
+  color: #5f6368;
+}
+
+.vd-dict__tip-btn:focus-visible {
+  outline: 2px solid var(--app-focus);
+  outline-offset: 2px;
+}
+
+/* The bubble starts at the left edge of the title instead of being centred on
+   the button: centred, a 240px bubble would leave the page on the left. */
+.vd-dict__tip-bubble {
+  position: absolute;
+  z-index: 20;
+  top: calc(100% + 8px);
+  left: 0;
+  width: max-content;
+  max-width: min(240px, 70vw);
+  padding: 7px 10px;
+  border-radius: 8px;
+  color: #fff;
+  font-size: 12px;
+  font-weight: 400;
+  line-height: 18px;
+  text-align: left;
+  background: #17181a;
+  box-shadow: 0 6px 16px #17181a2e;
+  opacity: 0;
+  pointer-events: none;
+  transform: translateY(4px);
+  transition:
+    opacity 0.12s ease,
+    transform 0.12s ease;
+}
+
+.vd-dict__tip:hover .vd-dict__tip-bubble,
+.vd-dict__tip:focus-within .vd-dict__tip-bubble,
+.vd-dict__tip.is-open .vd-dict__tip-bubble {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.vd-dict__add {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  height: 32px;
+  min-height: 32px;
+  padding: 0 12px;
+  border: 0;
+  border-radius: 9px;
+  color: var(--app-primary-text);
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 400;
+  line-height: 18px;
+  white-space: nowrap;
+  background: var(--app-primary);
+  cursor: pointer;
+  transition:
+    background-color 0.12s ease,
+    transform 0.12s ease;
+}
+
+.vd-dict__add:hover {
+  background: color-mix(in srgb, var(--app-primary) 88%, #fff);
+}
+
+.vd-dict__add:active {
+  background: #0d0e0f;
+  transform: translateY(1px);
+}
+
+.vd-dict__add:focus-visible {
+  outline: 2px solid var(--app-focus);
+  outline-offset: 2px;
+}
+
+.vd-dict__add-plus {
+  display: grid;
+  place-items: center;
+  width: 16px;
+  height: 16px;
+  font-size: 17px;
+  font-weight: 300;
+  line-height: 16px;
+}
+
+/* --------------------------------------------------------------------------
+   §3.5.3 Search status, search box and more menu
+   -------------------------------------------------------------------------- */
+
+.vd-dict__tools {
+  gap: 8px;
+}
+
+.vd-dict__search-status {
+  color: var(--app-subtle);
+  font-size: 12px;
+  white-space: nowrap;
+}
+
+.vd-dict__search {
+  display: flex;
+  flex: 0 0 auto;
+  align-items: center;
+  width: 32px;
+  height: 34px;
+  overflow: hidden;
+  border: 1px solid transparent;
+  border-radius: 9px;
+  background: transparent;
+  transition:
+    width 0.22s cubic-bezier(0.2, 0.8, 0.2, 1),
+    border-color 0.16s ease,
+    background-color 0.16s ease;
+}
+
+.vd-dict__search.is-open {
+  width: 260px;
+  border-color: var(--app-border);
+  background: var(--app-surface-raised);
+}
+
+.vd-dict__search.is-open:focus-within {
+  border-color: var(--app-border-strong);
+}
+
+.vd-dict__search-btn,
+.vd-dict__search-clear {
+  display: grid;
+  place-items: center;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+}
+
+.vd-dict__search-btn {
+  flex: 0 0 30px;
+  width: 30px;
+  height: 30px;
+  border-radius: 7px;
+  color: var(--app-text-muted);
+}
+
+.vd-dict__search-btn:hover {
+  color: var(--app-text-secondary);
+  background: var(--app-hover);
+}
+
+.vd-dict__search-btn > svg {
+  width: 16px;
+  height: 16px;
+}
+
+.vd-dict__search-input {
+  flex: 1 1 auto;
+  min-width: 0;
+  height: 30px;
+  padding: 0 4px;
+  border: 0;
+  outline: 0;
+  color: var(--app-text-secondary);
+  font-family: inherit;
+  font-size: 13px;
+  background: transparent;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.14s ease;
+}
+
+.vd-dict__search.is-open .vd-dict__search-input {
+  opacity: 1;
+  visibility: visible;
+}
+
+.vd-dict__search-input::placeholder {
+  color: var(--app-subtle);
+}
+
+.vd-dict__search-clear {
+  flex: 0 0 28px;
+  width: 28px;
+  height: 28px;
+  margin-right: 2px;
+  border-radius: 6px;
+  color: var(--app-subtle);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.12s ease;
+}
+
+.vd-dict__search-clear.is-visible {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.vd-dict__search-clear:hover {
+  color: var(--app-text-secondary);
+  background: var(--app-hover);
+}
+
+.vd-dict__search-clear > svg {
+  width: 14px;
+  height: 14px;
+}
+
+.vd-dict__search-btn:focus-visible,
+.vd-dict__search-clear:focus-visible {
+  outline: 2px solid var(--app-focus);
+}
+
+/* The two icon buttons of this page are 30x30 instead of 36x36. */
+.vd-dict__menu > .vd-pg__icon-btn {
+  flex: 0 0 30px;
+  width: 30px;
+  height: 30px;
+}
+
+.vd-dict__menu .vd-menu {
+  gap: 2px;
+  min-width: 152px;
+}
+
+.vd-dict__menu .vd-menu__item {
+  gap: 8px;
+  height: 34px;
+  padding: 0 10px;
+  border-radius: 6px;
+  color: var(--app-text-secondary);
+}
+
+.vd-dict__menu .vd-menu__item > svg {
+  width: 14px;
+  height: 14px;
+  stroke-width: 1.8;
+}
+
+/* --------------------------------------------------------------------------
+   §3.5.5 Batch toolbar additions (the toolbar itself is .vd-batch)
+   -------------------------------------------------------------------------- */
+
+.vd-dict .vd-batch__cancel {
+  margin-right: 8px;
+}
+
+.vd-dict__batch-limit {
+  min-width: 0;
+  overflow: hidden;
+  color: var(--app-muted);
+  font-size: 12px;
+  line-height: 18px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.vd-dict__batch-del {
+  justify-content: center;
+  width: 32px;
+  margin-right: -8px;
+}
+
+.vd-dict__batch-del:active:not(:disabled) {
+  transform: scale(0.92);
+}
+
+.vd-dict .vd-check.is-checked .vd-check__outline {
+  fill: var(--vd-dict-accent);
+  stroke: var(--vd-dict-accent);
+}
+
+/* --------------------------------------------------------------------------
+   §3.5.4 List
+   -------------------------------------------------------------------------- */
+
+.vd-dict__content {
+  flex: 1 1 auto;
+  width: calc(100% + 12px);
+  min-height: 0;
+  margin-right: -12px;
+  padding-right: 12px;
+  padding-bottom: 47px;
+  overflow-x: hidden;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-gutter: stable;
+}
+
+.vd-dict__list {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  align-content: start;
+  gap: 12px;
+  width: 100%;
+  min-height: 46px;
+  margin-top: 16px;
+}
+
+.vd-dict__item {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  height: 46px;
+  min-height: 46px;
+  padding: 12px 16px;
+  border: 1px solid var(--app-border);
+  border-radius: 8px;
+  outline: 0;
+  background: var(--app-bg);
+  cursor: default;
+  transition:
+    background-color 0.14s ease,
+    border-color 0.14s ease;
+}
+
+.vd-dict__item:hover {
+  background: var(--app-hover);
+}
+
+.vd-dict__item:focus-visible {
+  outline: 2px solid var(--app-focus);
+  outline-offset: 1px;
+}
+
+.vd-dict__item.is-batch {
+  cursor: pointer;
+}
+
+.vd-dict__item.is-disabled {
+  cursor: not-allowed;
+  opacity: 0.56;
+}
+
+.vd-dict__select {
+  display: grid;
+  flex: 0 0 16px;
+  place-items: center;
+  width: 16px;
+  height: 16px;
+  margin-right: 12px;
+}
+
+.vd-dict__check {
+  display: grid;
+  grid-area: 1 / 1;
+  place-items: center;
+  width: 16px;
+  height: 16px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  cursor: pointer;
+  transition:
+    transform 0.12s ease,
+    opacity 0.12s ease;
+}
+
+.vd-dict__check:active {
+  transform: scale(0.9);
+}
+
+.vd-dict__check:focus-visible {
+  outline: 2px solid var(--app-focus);
+  outline-offset: 2px;
+}
+
+/* Outside batch mode the circle only appears when the card is hovered or
+   focused; auto-learned words show a leaf in the same place meanwhile. */
+.vd-dict__item:not(.is-batch) .vd-dict__check {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.vd-dict__item:not(.is-batch):hover .vd-dict__check,
+.vd-dict__item:not(.is-batch):focus-within .vd-dict__check,
+.vd-dict__item:not(.is-batch):focus-visible .vd-dict__check {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.vd-dict__leaf {
+  grid-area: 1 / 1;
+  width: 16px;
+  height: 16px;
+  color: #939599;
+  transition: opacity 0.12s ease;
+}
+
+.vd-dict__item:not(.is-batch):hover .vd-dict__leaf,
+.vd-dict__item:not(.is-batch):focus-within .vd-dict__leaf {
+  opacity: 0;
+}
+
+.vd-dict__word {
+  container-type: inline-size;
+  flex: 1 1 auto;
+  min-width: 0;
+  overflow: hidden;
+  color: #2a2b2e;
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 20px;
+}
+
+.vd-dict__text {
+  display: block;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.vd-dict__mark {
+  padding: 0;
+  color: var(--vd-dict-accent);
+  background: transparent;
+}
+
+/* A word that does not fit slides left and right while the card is hovered. */
+@media (prefers-reduced-motion: no-preference) {
+  .vd-dict__item:hover .vd-dict__text {
+    width: max-content;
+    overflow: visible;
+    animation: vd-dict-reveal 4s ease-in-out 0.4s infinite alternate;
+  }
+}
+
+@keyframes vd-dict-reveal {
+  0%,
+  12% {
+    transform: translateX(0);
+  }
+
+  88%,
+  100% {
+    transform: translateX(min(0px, 100cqi - 100%));
+  }
+}
+
+.vd-dict__actions {
+  display: flex;
+  align-items: center;
+  width: 0;
+  height: 28px;
+  margin-left: 0;
+  margin-right: 0;
+  overflow: hidden;
+  opacity: 0;
+  pointer-events: none;
+  transition:
+    width 0.16s ease,
+    margin-left 0.16s ease,
+    margin-right 0.16s ease,
+    opacity 0.12s ease;
+}
+
+.vd-dict__item:hover .vd-dict__actions,
+.vd-dict__item:focus-within .vd-dict__actions {
+  width: 52px;
+  margin-left: 8px;
+  margin-right: -8px;
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.vd-dict__act {
+  display: grid;
+  flex: 0 0 26px;
+  place-items: center;
+  width: 26px;
+  height: 28px;
+  padding: 0;
+  border: 0;
+  border-radius: 4px;
+  background: transparent;
+  color: var(--app-text-muted);
+  cursor: pointer;
+  transition:
+    transform 0.1s ease,
+    color 0.12s ease;
+}
+
+.vd-dict__act:hover {
+  color: var(--app-text-secondary);
+}
+
+.vd-dict__act:active {
+  transform: scale(0.88);
+}
+
+.vd-dict__act > svg {
+  width: 16px;
+  height: 16px;
+  stroke-width: 1.5;
+}
+
+.vd-dict__act:focus-visible {
+  outline: 2px solid var(--app-focus);
+}
+
+.vd-dict__empty {
+  grid-column: 1 / -1;
+  display: grid;
+  place-items: center;
+  min-height: 132px;
+  margin: 0;
+  padding: 24px;
+  color: #939599;
+  font-size: 12px;
+  line-height: 18px;
+  text-align: center;
+}
+
+.vd-dict__skeleton {
+  position: relative;
+  display: grid;
+  grid-template-columns: 16px minmax(0, 1fr);
+  align-items: center;
+  gap: 12px;
+  height: 46px;
+  padding: 12px 16px;
+  overflow: hidden;
+  border: 1px solid var(--app-border);
+  border-radius: 8px;
+  background: var(--app-bg);
+  contain: paint;
+}
+
+.vd-dict__skeleton::before,
+.vd-dict__skeleton::after {
+  content: '';
+  height: 9px;
+  border-radius: 5px;
+  background: #e9ebed;
+}
+
+.vd-dict__skeleton::before {
+  width: 13px;
+}
+
+.vd-dict__skeleton::after {
+  width: 70%;
+}
+
+.vd-dict__shimmer {
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 60%;
+  background: linear-gradient(90deg, transparent, #ffffffcc, transparent);
+  transform: translateX(-100%);
+  animation: vd-dict-shimmer 1.25s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+  pointer-events: none;
+}
+
+@keyframes vd-dict-shimmer {
+  to {
+    transform: translateX(170%);
+  }
+}
+
+/* --------------------------------------------------------------------------
+   §3.5.6 Add / edit / import dialog
+   -------------------------------------------------------------------------- */
+
+.vd-dict-dialog {
+  width: min(654px, 100%);
+  padding: 24px 28px;
+  border: 0;
+  border-radius: 20px;
+  background: var(--app-surface-raised);
+  box-shadow: 0 16px 20px #00000024;
+}
+
+.vd-dict-dialog--result {
+  width: min(440px, 100%);
+}
+
+.vd-dict-dialog .vd-dialog__header {
+  min-height: 28px;
+  padding: 0;
+}
+
+.vd-dict-dialog .vd-dialog__title {
+  font-size: 20px;
+  font-weight: 700;
+  line-height: 28px;
+}
+
+.vd-dict-dialog .vd-dialog__close {
+  border-radius: 7px;
+}
+
+.vd-dict-dialog .vd-dialog__body {
+  padding: 20px 0 0;
+  color: var(--app-text);
+  font-size: 14px;
+  line-height: 20px;
+}
+
+.vd-dict-dialog .vd-dialog__footer {
+  gap: 12px;
+  padding: 20px 0 0;
+  border-top: 0;
+  background: transparent;
+}
+
+.vd-dict-dialog__content {
+  display: grid;
+  gap: 12px;
+}
+
+.vd-dict-dialog__input {
+  width: 100%;
+  height: 48px;
+  padding: 12px 16px;
+  border: 1px solid #e4e7f3;
+  border-radius: 10px;
+  outline: 0;
+  color: var(--app-text);
+  font-family: inherit;
+  font-size: 15px;
+  line-height: 22px;
+  background: transparent;
+  transition: border-color 0.12s ease;
+}
+
+.vd-dict-dialog__input:focus {
+  border-color: #c4cadc;
+}
+
+.vd-dict-dialog__input[aria-invalid='true'] {
+  border-color: var(--app-danger);
+}
+
+.vd-dict-dialog__input::placeholder {
+  color: var(--app-subtle);
+}
+
+.vd-dict-dialog__field {
+  display: grid;
+  gap: 8px;
+  padding: 8px 12px;
+  border: 1px solid var(--app-border-strong);
+  border-radius: 10px;
+  transition: border-color 0.12s ease;
+}
+
+.vd-dict-dialog__field:focus-within {
+  border-color: var(--app-text-secondary);
+}
+
+.vd-dict-dialog__tokens {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  max-height: 80px;
+  margin: 0;
+  padding: 4px;
+  overflow-y: auto;
+  list-style: none;
+}
+
+.vd-dict-dialog__token {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 10px;
+  border-radius: 6px;
+  background: var(--app-hover);
+  font-size: 13px;
+  line-height: 20px;
+}
+
+.vd-dict-dialog__token-remove {
+  position: absolute;
+  top: -4px;
+  right: -4px;
+  display: grid;
+  place-items: center;
+  width: 18px;
+  height: 18px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  color: var(--app-text-muted);
+  background: var(--app-surface-elevated);
+  opacity: 0;
+  cursor: pointer;
+  transition: opacity 0.12s ease;
+}
+
+.vd-dict-dialog__token:hover .vd-dict-dialog__token-remove,
+.vd-dict-dialog__token-remove:focus-visible {
+  opacity: 1;
+}
+
+.vd-dict-dialog__token-remove > svg {
+  width: 12px;
+  height: 12px;
+}
+
+.vd-dict-dialog__draft {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.vd-dict-dialog__draft > .vd-dict-dialog__input {
+  height: 32px;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  font-size: 14px;
+  line-height: 20px;
+}
+
+.vd-dict-dialog__draft > .vd-dict-dialog__input[aria-invalid='true'] {
+  border: 0;
+}
+
+/* The field wrapper draws the focus ring around the whole word field. The input inside it has
+   square corners, so the global `:focus-visible` outline would show as a second blue rectangle
+   inside the rounded wrapper. */
+.vd-dict-dialog__field > .vd-dict-dialog__draft > .vd-dict-dialog__input:focus-visible {
+  outline: none;
+}
+
+.vd-dict-dialog__confirm {
+  display: grid;
+  flex: 0 0 28px;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  border: 0;
+  border-radius: var(--app-radius-xs);
+  color: var(--app-text-secondary);
+  background: transparent;
+  cursor: pointer;
+  transition: background-color 0.12s ease;
+}
+
+.vd-dict-dialog__confirm > svg {
+  width: 16px;
+  height: 16px;
+}
+
+.vd-dict-dialog__confirm:hover:not(:disabled) {
+  background: var(--app-control-active);
+}
+
+.vd-dict-dialog__confirm:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+
+.vd-dict-dialog__confirm:focus-visible,
+.vd-dict-dialog__token-remove:focus-visible {
+  outline: 2px solid var(--app-focus);
+}
+
+.vd-dict-dialog__meta {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: 18px;
+}
+
+.vd-dict-dialog__error {
+  margin: 0;
+  color: var(--app-danger);
+  font-size: 12px;
+  line-height: 18px;
+}
+
+.vd-dict-dialog__count {
+  flex: 0 0 auto;
+  margin-left: auto;
+  color: var(--app-subtle);
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+  line-height: 18px;
+}
+
+.vd-dict-dialog__btn {
+  min-width: 80px;
+  min-height: 40px;
+  padding: 10px 24px;
+  border: 0;
+  border-radius: 8px;
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 20px;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background-color 0.12s ease;
+}
+
+.vd-dict-dialog__btn:focus-visible {
+  outline: 2px solid var(--app-focus);
+  outline-offset: 2px;
+}
+
+.vd-dict-dialog__btn:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+
+.vd-dict-dialog__btn--secondary {
+  color: var(--app-text-secondary);
+  background: var(--app-hover);
+}
+
+.vd-dict-dialog__btn--secondary:hover:not(:disabled) {
+  color: var(--app-text);
+}
+
+.vd-dict-dialog__btn--primary {
+  color: var(--app-primary-text);
+  background: var(--app-primary);
+}
+
+.vd-dict-dialog__btn--primary:hover:not(:disabled) {
+  background: color-mix(in srgb, var(--app-primary) 85%, #fff);
+}
+
+.vd-dict-dialog__drop {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  width: 100%;
+  min-height: 161px;
+  padding: 19px 20px;
+  border: 1px dashed #ec9e02;
+  border-radius: 12px;
+  color: var(--app-text-secondary);
+  font-family: inherit;
+  text-align: center;
+  background: #f5f6f7;
+  cursor: pointer;
+  transition: background-color 0.12s ease;
+}
+
+.vd-dict-dialog__drop:hover:not(:disabled) {
+  background: color-mix(in srgb, #ec9e02 8%, #f5f6f7);
+}
+
+.vd-dict-dialog__drop:disabled {
+  cursor: default;
+}
+
+.vd-dict-dialog__drop:focus-visible {
+  outline: 2px solid var(--app-focus);
+  outline-offset: 2px;
+}
+
+.vd-dict-dialog__drop-art {
+  width: 78px;
+  height: 78px;
+}
+
+.vd-dict-dialog__drop strong {
+  color: var(--app-text);
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 20px;
+}
+
+.vd-dict-dialog__drop span {
+  color: #939599;
+  font-size: 12px;
+  line-height: 18px;
+}
+
+.vd-dict-dialog__spinner {
+  width: 20px;
+  height: 20px;
+  border: 2px solid #ec9e02;
+  border-right-color: transparent;
+  border-radius: 50%;
+  animation: vd-dict-spin 0.7s linear infinite;
+}
+
+@keyframes vd-dict-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.vd-dict-dialog__result {
+  display: grid;
+  gap: 16px;
+}
+
+.vd-dict-dialog__done {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 20px;
+}
+
+.vd-dict-dialog__done > svg {
+  width: 20px;
+  height: 20px;
+  color: var(--app-success);
+}
+
+.vd-dict-dialog__stats {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  margin: 0;
+}
+
+.vd-dict-dialog__stats > div {
+  display: grid;
+  gap: 8px;
+  min-height: 96px;
+  padding: 16px;
+  border-radius: 10px;
+  background: var(--app-shell);
+}
+
+.vd-dict-dialog__stats dt {
+  color: var(--app-subtle);
+  font-size: 13px;
+  line-height: 18px;
+}
+
+.vd-dict-dialog__stats dd {
+  margin: 0;
+  color: var(--app-text);
+  font-size: 24px;
+  font-variant-numeric: tabular-nums;
+  font-weight: 600;
+  line-height: 28px;
+}
+
+.vd-dict-dialog__stats dd.is-accent {
+  color: #ec9e02;
+}
+
+.vd-dict-dialog__stats dd.is-danger {
+  color: var(--app-danger);
+}
+
+.vd-dict-dialog__failures {
+  display: grid;
+  gap: 8px;
+}
+
+.vd-dict-dialog__failures h3 {
+  margin: 0;
+  color: var(--app-subtle);
+  font-size: 12px;
+  font-weight: 400;
+  line-height: 18px;
+}
+
+.vd-dict-dialog__failures ul {
+  display: grid;
+  gap: 2px;
+  max-height: 220px;
+  margin: 0;
+  padding: 0;
+  overflow-y: auto;
+  border-radius: 10px;
+  list-style: none;
+}
+
+.vd-dict-dialog__failure {
+  display: grid;
+  grid-template-columns: auto auto minmax(0, 1fr);
+  align-items: baseline;
+  gap: 8px;
+  padding: 9px 11px;
+  border-radius: 8px;
+  background: var(--app-hover);
+}
+
+.vd-dict-dialog__failure-line {
+  color: var(--app-subtle);
+  font-size: 11px;
+  line-height: 16px;
+}
+
+.vd-dict-dialog__failure-word {
+  color: var(--app-text);
+  font-size: 12px;
+  line-height: 16px;
+}
+
+.vd-dict-dialog__failure-reason {
+  overflow: hidden;
+  color: var(--app-text-muted);
+  font-size: 11px;
+  line-height: 16px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* --------------------------------------------------------------------------
+   Dark theme
+   -------------------------------------------------------------------------- */
+
+:root[data-theme='dark'] .vd-dict__tip-btn {
+  color: var(--app-text-muted);
+}
+
+:root[data-theme='dark'] .vd-dict__tip-btn:hover {
+  color: var(--app-text-secondary);
+}
+
+:root[data-theme='dark'] .vd-dict__tip-bubble {
+  color: var(--app-text-primary);
+  background: #292a2d;
+  box-shadow: var(--app-shadow-floating);
+}
+
+:root[data-theme='dark'] .vd-dict__add:hover {
+  background: color-mix(in srgb, var(--app-primary) 90%, #000);
+}
+
+:root[data-theme='dark'] .vd-dict__add:active {
+  background: color-mix(in srgb, var(--app-primary) 82%, #000);
+  transform: translateY(1px);
+}
+
+:root[data-theme='dark'] .vd-dict__item {
+  border-color: var(--app-border-subtle);
+  background: transparent;
+}
+
+:root[data-theme='dark'] .vd-dict__word {
+  color: var(--app-text-primary);
+}
+
+:root[data-theme='dark'] .vd-dict__empty {
+  color: var(--app-text-muted);
+}
+
+:root[data-theme='dark'] .vd-dict__skeleton {
+  border-color: var(--app-border-subtle);
+  background: transparent;
+}
+
+:root[data-theme='dark'] .vd-dict__skeleton::before,
+:root[data-theme='dark'] .vd-dict__skeleton::after {
+  background: var(--app-surface-elevated);
+}
+
+:root[data-theme='dark'] .vd-dict__shimmer {
+  background: linear-gradient(90deg, transparent, #ffffff14, transparent);
+}
+
+:root[data-theme='dark'] .vd-dict__search.is-open {
+  border-color: var(--app-border);
+  background: var(--app-surface-raised);
+}
+
+:root[data-theme='dark'] .vd-dict__search.is-open:focus-within {
+  border-color: var(--app-border-strong);
+}
+
+:root[data-theme='dark'] .vd-dict__search-input::placeholder {
+  color: var(--app-text-muted);
+}
+
+:root[data-theme='dark'] .vd-dict-dialog {
+  border: 1px solid var(--app-border-subtle);
+  background: var(--app-surface-card);
+}
+
+:root[data-theme='dark'] .vd-dict-dialog__input {
+  border-color: var(--app-border-strong);
+}
+
+:root[data-theme='dark'] .vd-dict-dialog__drop {
+  background: var(--app-shell);
+}
+
+:root[data-theme='dark'] .vd-dict-dialog__drop:hover:not(:disabled) {
+  background: color-mix(in srgb, #ec9e02 8%, var(--app-shell));
+}
+
+:root[data-theme='dark'] .vd-dict-dialog__drop span {
+  color: var(--app-text-muted);
+}
+
+:root[data-theme='dark'] .vd-dict-dialog__btn--primary:hover:not(:disabled) {
+  background: color-mix(in srgb, var(--app-primary) 88%, #000);
+}
+
+/* --------------------------------------------------------------------------
+   Responsive breakpoints
+   -------------------------------------------------------------------------- */
+
+@media (max-width: 1000px) {
+  .vd-dict__search.is-open {
+    width: 200px;
+  }
+
+  .vd-dict-dialog {
+    padding: 20px;
+  }
+}
+
+@media (max-width: 700px) {
+  .vd-dict__search-status {
+    display: none;
+  }
+
+  .vd-dict__list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .vd-dict-dialog {
+    padding: 16px;
+  }
+}
+
+@media (max-width: 480px) {
+  .vd-dict__list {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

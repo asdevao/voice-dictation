@@ -1,0 +1,467 @@
+/* ==========================================================================
+   Main window · shared page parts (spec §3.0)
+   §3.0.3 page frame, title row, toolbar, segmented tabs, icon buttons, search
+   box and drop-down menu. Used by the History, Usage and Dictionary pages.
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   §3.0.3 Page frame: the page itself scrolls, bottom padding comes from the
+   last block of each page.
+   -------------------------------------------------------------------------- */
+
+.vd-pg {
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  width: 100%;
+  min-width: 0;
+  min-height: 0;
+  padding: 33px 65px 0;
+  overflow-x: hidden;
+  overflow-y: auto;
+  scrollbar-gutter: stable;
+}
+
+.vd-pg > * {
+  flex-shrink: 0;
+}
+
+/* --------------------------------------------------------------------------
+   Title row and toolbar
+   -------------------------------------------------------------------------- */
+
+.vd-pg__title-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  height: 40px;
+}
+
+.vd-pg__title {
+  min-width: 0;
+  margin: 0;
+  overflow: hidden;
+  color: #17181a;
+  font-size: 22px;
+  font-weight: 600;
+  line-height: 32px;
+  letter-spacing: -0.02em;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.vd-pg__toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  width: 100%;
+  height: 36px;
+  margin-top: 16px;
+}
+
+.vd-pg__actions {
+  display: flex;
+  flex: 0 0 256px;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 16px;
+  height: 32px;
+  min-width: 0;
+}
+
+.vd-pg__actions--narrow {
+  flex-basis: auto;
+  gap: 8px;
+  margin-left: auto;
+}
+
+/* --------------------------------------------------------------------------
+   Segmented tabs (261px wide, 36px tall)
+   -------------------------------------------------------------------------- */
+
+.vd-seg {
+  display: grid;
+  flex: 0 1 261px;
+  grid-template-columns: repeat(var(--vd-seg-cols, 3), minmax(0, 1fr));
+  width: min(261px, 100%);
+  height: 36px;
+  padding: 2px;
+  border-radius: 10px;
+  background: #f5f6f7;
+}
+
+.vd-seg__btn {
+  height: 32px;
+  padding: 0 8px;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  color: #6f7278;
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 18px;
+  white-space: nowrap;
+  cursor: pointer;
+  transition:
+    background-color 0.12s ease,
+    color 0.12s ease,
+    box-shadow 0.12s ease;
+}
+
+.vd-seg__btn:hover {
+  background: rgba(255, 255, 255, 0.55);
+  color: #626469;
+}
+
+.vd-seg__btn.is-active {
+  background: #fff;
+  box-shadow:
+    0 1px 3px rgba(31, 35, 42, 0.08),
+    0 0 0 0.5px rgba(23, 24, 26, 0.04);
+  color: #17181a;
+}
+
+.vd-seg__btn:focus-visible {
+  outline: 2px solid var(--app-focus);
+  outline-offset: -2px;
+}
+
+/* --------------------------------------------------------------------------
+   Icon buttons in the toolbar (36x36) and small icon buttons (28x28)
+   -------------------------------------------------------------------------- */
+
+.vd-pg__icon-btn {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  padding: 0;
+  border: 0;
+  border-radius: 7px;
+  background: transparent;
+  color: #939599;
+  cursor: pointer;
+  transition:
+    background-color 0.12s ease,
+    color 0.12s ease,
+    transform 0.12s ease;
+}
+
+.vd-pg__icon-btn > svg {
+  width: 16px;
+  height: 16px;
+}
+
+.vd-pg__icon-btn:hover {
+  background: #f5f6f7;
+}
+
+.vd-pg__icon-btn:active {
+  transform: scale(0.92);
+}
+
+.vd-pg__icon-btn:focus-visible,
+.vd-pg__sm-btn:focus-visible {
+  outline: 2px solid var(--app-focus);
+  outline-offset: 2px;
+}
+
+.vd-pg__sm-btn {
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  border: 0;
+  border-radius: 4px;
+  background: transparent;
+  color: var(--app-subtle);
+  cursor: pointer;
+  transition:
+    background-color 0.12s ease,
+    color 0.12s ease;
+}
+
+.vd-pg__sm-btn > svg {
+  width: 16px;
+  height: 16px;
+}
+
+.vd-pg__sm-btn:hover {
+  background: var(--app-hover);
+  color: var(--app-text);
+}
+
+/* --------------------------------------------------------------------------
+   Search box: icon button when closed, 224x36 box when open
+   -------------------------------------------------------------------------- */
+
+.vd-search {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  width: 224px;
+  height: 36px;
+  padding: 0 6px 0 10px;
+  border: 1px solid #dfe3e8;
+  border-radius: 10px;
+  background: #fff;
+  transition:
+    border-color 0.12s ease,
+    box-shadow 0.12s ease;
+}
+
+.vd-search > svg {
+  flex: 0 0 auto;
+  width: 16px;
+  height: 16px;
+  color: #9298a0;
+}
+
+.vd-search__input {
+  flex: 1 1 auto;
+  min-width: 0;
+  padding: 0;
+  border: 0;
+  outline: 0;
+  background: transparent;
+  color: #343940;
+  font-family: inherit;
+  font-size: 12px;
+  line-height: 18px;
+}
+
+.vd-search__input::placeholder {
+  color: #a3a8af;
+}
+
+/* The box itself shows the focus state (border + soft ring); the inner field stays plain */
+.vd-search__input:focus,
+.vd-search__input:focus-visible {
+  outline: none;
+}
+
+.vd-search:focus-within {
+  border-color: #c9ced4;
+  box-shadow: 0 0 0 3px rgba(22, 111, 229, 0.1);
+}
+
+.vd-search__clear {
+  display: grid;
+  flex: 0 0 auto;
+  place-items: center;
+  width: 22px;
+  height: 22px;
+  padding: 0;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  color: #8a9098;
+  cursor: pointer;
+}
+
+.vd-search__clear > svg {
+  width: 14px;
+  height: 14px;
+}
+
+.vd-search__clear:hover {
+  background: #f1f2f4;
+}
+
+/* --------------------------------------------------------------------------
+   Drop-down menu (132px wide, opens below its button)
+   -------------------------------------------------------------------------- */
+
+.vd-menu-anchor {
+  position: relative;
+  display: grid;
+  place-items: center;
+}
+
+.vd-menu {
+  position: absolute;
+  z-index: 70;
+  top: calc(100% + 6px);
+  right: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  min-width: 132px;
+  padding: 5px;
+  border: 1px solid #e0e4e8;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.98);
+  box-shadow: 0 12px 28px rgba(24, 29, 36, 0.14);
+}
+
+.vd-menu.is-up {
+  top: auto;
+  bottom: calc(100% + 6px);
+}
+
+.vd-menu__item {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 30px;
+  padding: 0 9px;
+  border: 0;
+  border-radius: 7px;
+  background: transparent;
+  color: #454a52;
+  font-family: inherit;
+  font-size: 12px;
+  line-height: 18px;
+  text-align: left;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.vd-menu__item > svg {
+  width: 15px;
+  height: 15px;
+}
+
+.vd-menu__item:hover:not(:disabled),
+.vd-menu__item:focus-visible {
+  background: #f0f2f4;
+  color: var(--app-text);
+}
+
+.vd-menu__item.is-danger {
+  color: var(--app-danger);
+}
+
+.vd-menu__item:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+
+/* --------------------------------------------------------------------------
+   Selection circle: 16x16 round outline with a tick when checked
+   -------------------------------------------------------------------------- */
+
+.vd-check {
+  display: grid;
+  flex: 0 0 auto;
+  place-items: center;
+  width: 16px;
+  height: 16px;
+}
+
+.vd-check__outline {
+  fill: transparent;
+  stroke: var(--app-border-strong);
+  stroke-width: 1;
+}
+
+.vd-check__tick {
+  fill: none;
+  opacity: 0;
+  stroke: #fff;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 1.6;
+}
+
+.vd-check.is-checked .vd-check__outline {
+  fill: var(--app-warning-strong);
+  stroke: var(--app-warning-strong);
+}
+
+.vd-check.is-checked .vd-check__tick {
+  opacity: 1;
+}
+
+/* --------------------------------------------------------------------------
+   Dark theme
+   -------------------------------------------------------------------------- */
+
+:root[data-theme='dark'] .vd-pg__title {
+  color: var(--app-text);
+}
+
+:root[data-theme='dark'] .vd-seg {
+  background: var(--app-surface-muted);
+}
+
+:root[data-theme='dark'] .vd-seg__btn {
+  color: var(--app-text-muted);
+}
+
+:root[data-theme='dark'] .vd-seg__btn:hover {
+  background: var(--app-surface-elevated);
+  color: var(--app-text-primary);
+}
+
+:root[data-theme='dark'] .vd-seg__btn.is-active {
+  background: var(--app-surface-card);
+  box-shadow: inset 0 0 0 1px var(--app-border-subtle);
+  color: var(--app-text-primary);
+}
+
+:root[data-theme='dark'] .vd-pg__icon-btn {
+  color: var(--app-text-muted);
+}
+
+:root[data-theme='dark'] .vd-pg__icon-btn:hover {
+  background: var(--app-hover);
+}
+
+:root[data-theme='dark'] .vd-search {
+  border-color: var(--app-border);
+  background: var(--app-surface-raised);
+}
+
+:root[data-theme='dark'] .vd-search > svg {
+  color: var(--app-muted);
+}
+
+:root[data-theme='dark'] .vd-search__input {
+  color: var(--app-text);
+}
+
+:root[data-theme='dark'] .vd-search__input::placeholder {
+  color: var(--app-muted);
+}
+
+:root[data-theme='dark'] .vd-search__clear {
+  color: var(--app-muted);
+}
+
+:root[data-theme='dark'] .vd-search__clear:hover {
+  background: var(--app-hover);
+}
+
+:root[data-theme='dark'] .vd-menu {
+  border-color: var(--app-border);
+  background: var(--app-surface-raised);
+}
+
+:root[data-theme='dark'] .vd-menu__item {
+  color: var(--app-text-secondary);
+}
+
+:root[data-theme='dark'] .vd-menu__item:hover:not(:disabled),
+:root[data-theme='dark'] .vd-menu__item:focus-visible {
+  background: var(--app-hover);
+  color: var(--app-text);
+}
+
+/* --------------------------------------------------------------------------
+   Narrow windows
+   -------------------------------------------------------------------------- */
+
+@media (max-width: 1000px) {
+  .vd-pg__actions {
+    flex-basis: 212px;
+  }
+
+  .vd-search {
+    width: 180px;
+  }
+}

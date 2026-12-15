@@ -1,0 +1,24 @@
+# Dependencies
+node_modules/
+
+# Build output
+dist/
+src-tauri/target/
+src-tauri/gen/schemas/
+
+# Test output
+test-results/
+playwright-report/
+coverage/
+
+# Local & environment files
+*.local
+.env
+.env.*
+!.env.example
+
+# TypeScript build cache
+*.tsbuildinfo
+
+# Material derived from the original application. Kept on this machine only; never published.
+docs/local-reference/

@@ -1,0 +1,113 @@
+{
+  "$schema": "https://schema.tauri.app/config/2",
+  "productName": "VoiceDictation",
+  "version": "0.1.0",
+  "identifier": "com.voicedictation.app",
+  "build": {
+    "beforeDevCommand": "pnpm dev",
+    "devUrl": "http://127.0.0.1:1420",
+    "beforeBuildCommand": "pnpm build",
+    "frontendDist": "../dist"
+  },
+  "app": {
+    "withGlobalTauri": false,
+    "windows": [
+      {
+        "label": "main",
+        "title": "VoiceDictation",
+        "url": "index.html",
+        "width": 1040,
+        "height": 720,
+        "minWidth": 880,
+        "minHeight": 600,
+        "resizable": true,
+        "decorations": false,
+        "center": true,
+        "visible": false
+      },
+      {
+        "label": "settings",
+        "title": "VoiceDictation Settings",
+        "url": "index.html?window=settings",
+        "width": 820,
+        "height": 600,
+        "minWidth": 480,
+        "minHeight": 420,
+        "resizable": true,
+        "decorations": false,
+        "center": true,
+        "visible": false
+      },
+      {
+        "label": "recorder",
+        "title": "VoiceDictation Recorder",
+        "url": "index.html?window=recorder",
+        "width": 420,
+        "height": 220,
+        "resizable": false,
+        "decorations": false,
+        "transparent": true,
+        "alwaysOnTop": true,
+        "skipTaskbar": true,
+        "focusable": false,
+        "focus": false,
+        "visible": false,
+        "shadow": false,
+        "noRedirectionBitmap": true
+      },
+      {
+        "label": "language-picker",
+        "title": "VoiceDictation Language Picker",
+        "url": "index.html?window=language-picker",
+        "width": 450,
+        "height": 490,
+        "resizable": false,
+        "decorations": false,
+        "transparent": true,
+        "alwaysOnTop": true,
+        "skipTaskbar": true,
+        "focusable": true,
+        "visible": false
+      },
+      {
+        "label": "toast-notice",
+        "title": "VoiceDictation Notice",
+        "url": "index.html?window=toast-notice",
+        "width": 360,
+        "height": 96,
+        "resizable": false,
+        "decorations": false,
+        "transparent": true,
+        "alwaysOnTop": true,
+        "skipTaskbar": true,
+        "focusable": false,
+        "focus": false,
+        "visible": false,
+        "shadow": false,
+        "noRedirectionBitmap": true
+      }
+    ],
+    "security": {
+      "csp": null
+    }
+  },
+  "bundle": {
+    "active": true,
+    "targets": ["nsis"],
+    "icon": [
+      "icons/32x32.png",
+      "icons/128x128.png",
+      "icons/128x128@2x.png",
+      "icons/icon.ico"
+    ],
+    "windows": {
+      "webviewInstallMode": {
+        "type": "downloadBootstrapper"
+      },
+      "nsis": {
+        "installMode": "currentUser",
+        "languages": ["SimpChinese", "English"]
+      }
+    }
+  }
+}

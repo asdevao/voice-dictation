@@ -1,0 +1,320 @@
+/* ============================================================================
+ * KeyCap component (spec §1.9, §6.5.4, §6.8)
+ * Supports inline keycaps (xs/sm/md), 3D physical keycaps (lg 50px, hero 56px),
+ * pressed states (blue/green/orange), and mouse-button glyphs (middle/side1/side2).
+ * ========================================================================== */
+
+.vd-keycap-group {
+  --vd-keycap-tone: #1a75ff;
+  --vd-keycap-tone-inner: rgba(0, 48, 120, 0.2);
+  --vd-keycap-tone-ring: rgba(26, 117, 255, 0.14);
+  --vd-keycap-tone-soft: rgba(26, 117, 255, 0.15);
+
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  vertical-align: middle;
+}
+
+.vd-keycap-group--tone-blue {
+  --vd-keycap-tone: #1a75ff;
+  --vd-keycap-tone-inner: rgba(0, 48, 120, 0.2);
+  --vd-keycap-tone-ring: rgba(26, 117, 255, 0.14);
+  --vd-keycap-tone-soft: rgba(26, 117, 255, 0.15);
+}
+
+.vd-keycap-group--tone-green {
+  --vd-keycap-tone: #18c485;
+  --vd-keycap-tone-inner: rgba(0, 91, 58, 0.2);
+  --vd-keycap-tone-ring: rgba(24, 196, 133, 0.14);
+  --vd-keycap-tone-soft: rgba(22, 166, 117, 0.16);
+}
+
+.vd-keycap-group--tone-orange {
+  --vd-keycap-tone: #ff6a2b;
+  --vd-keycap-tone-inner: rgba(126, 39, 0, 0.2);
+  --vd-keycap-tone-ring: rgba(255, 106, 43, 0.14);
+  --vd-keycap-tone-soft: rgba(255, 106, 43, 0.15);
+}
+
+/* Inline keycaps (spec §1.9) */
+.vd-keycap__pill {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  min-height: 0;
+  border-radius: 7px;
+  border: 1px solid #dedddb;
+  background-color: #ffffff;
+  color: #242424;
+  font-family: var(--app-font-keycap);
+  font-weight: 500;
+  line-height: 1;
+  white-space: nowrap;
+  box-shadow: 0 1px 0 rgba(25, 31, 39, 0.08);
+  transition:
+    transform 0.12s ease,
+    background-color 0.12s ease,
+    border-color 0.12s ease,
+    color 0.12s ease,
+    box-shadow 0.12s ease;
+}
+
+:root[data-theme='dark'] .vd-keycap__pill {
+  border-color: var(--app-border-subtle);
+  background-color: var(--app-surface-raised);
+  color: var(--app-text-secondary);
+  box-shadow: 0 1px 0 rgba(0, 0, 0, 0.32);
+}
+
+.vd-keycap__label {
+  display: inline-block;
+  line-height: 1;
+}
+
+.vd-keycap__plus {
+  font-size: 11px;
+  font-weight: 500;
+  color: var(--app-subtle);
+  line-height: 1;
+}
+
+/* Inline sizes (existing 18 / 22 / 26 px) */
+.vd-keycap-group--xs .vd-keycap__pill {
+  min-width: 18px;
+  height: 18px;
+  padding: 0 5px;
+  border-radius: 4px;
+  font-size: 10px;
+}
+
+.vd-keycap-group--sm .vd-keycap__pill {
+  min-width: 22px;
+  height: 22px;
+  padding: 0 6px;
+  border-radius: 6px;
+  font-size: 11px;
+}
+
+.vd-keycap-group--md .vd-keycap__pill {
+  min-width: 26px;
+  height: 26px;
+  padding: 0 8px;
+  border-radius: 7px;
+  font-size: 12px;
+}
+
+/* Inline pressed state */
+.vd-keycap-group--pressed:not(.vd-keycap-group--physical-style) .vd-keycap__pill {
+  border-color: var(--vd-keycap-tone);
+  background-color: var(--vd-keycap-tone);
+  color: #ffffff;
+  box-shadow:
+    inset 0 -2px 0 var(--vd-keycap-tone-inner),
+    0 0 0 2px var(--vd-keycap-tone-ring);
+  transform: translateY(2px);
+}
+
+/* Overlay variant (dark translucent surfaces) */
+.vd-keycap-group--overlay .vd-keycap__pill,
+:root[data-theme='dark'] .vd-keycap-group--overlay .vd-keycap__pill {
+  border-color: rgba(255, 255, 255, 0.16);
+  background-color: #2f2f30;
+  color: #f3f5f8;
+  box-shadow: 0 1px 0 rgba(0, 0, 0, 0.45);
+}
+
+.vd-keycap-group--overlay .vd-keycap__plus {
+  color: rgba(255, 255, 255, 0.55);
+}
+
+/* ============================================================================
+ * Physical 3D KeyCaps (lg 50x50 px, hero 56x56 px — spec §6.5.4 & §6.8)
+ * ========================================================================== */
+.vd-keycap-group--physical-style {
+  gap: 8px;
+}
+
+.vd-keycap-group--physical-style .vd-keycap__plus {
+  font-size: 16px;
+  font-weight: 500;
+  color: var(--app-subtle);
+}
+
+.vd-keycap-group--hero .vd-keycap__plus {
+  font-size: 18px;
+}
+
+.vd-keycap-group--physical-style .vd-keycap__pill {
+  box-sizing: border-box;
+  min-width: 50px;
+  height: 50px;
+  padding: 0 10px 5px;
+  border: 1px solid #d6d6d9;
+  border-radius: 6px;
+  color: #626469;
+  background: linear-gradient(180deg, #ffffff 0%, #f7f7f8 100%);
+  box-shadow:
+    inset 0 -5px 0 rgba(0, 0, 0, 0.055),
+    0 1px 2px rgba(25, 31, 39, 0.05);
+  font-size: 12px;
+  font-weight: 500;
+}
+
+.vd-keycap-group--hero .vd-keycap__pill {
+  min-width: 56px;
+  height: 56px;
+  padding: 0 12px 5px;
+  border-radius: 7px;
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.vd-keycap-group--physical-style .vd-keycap__pill--wide {
+  min-width: 98px;
+}
+
+.vd-keycap-group--hero .vd-keycap__pill--wide {
+  min-width: 110px;
+}
+
+:root[data-theme='dark'] .vd-keycap-group--physical-style:not(.vd-keycap-group--pressed) .vd-keycap__pill {
+  border-color: #3b3c40;
+  color: #c3c4c7;
+  background: linear-gradient(180deg, #292a2d 0%, #232324 100%);
+  box-shadow:
+    inset 0 -5px 0 rgba(0, 0, 0, 0.34),
+    0 1px 2px rgba(0, 0, 0, 0.25);
+}
+
+/* 3D Pressed state (spec §6.8: translateY(3px), colored fill + inner bevel + ring) */
+.vd-keycap-group--physical-style.vd-keycap-group--pressed .vd-keycap__pill {
+  border-color: var(--vd-keycap-tone);
+  background: var(--vd-keycap-tone);
+  color: #ffffff;
+  box-shadow:
+    inset 0 -2px 0 var(--vd-keycap-tone-inner),
+    0 0 0 3px var(--vd-keycap-tone-ring);
+  transform: translateY(3px);
+}
+
+/* Shift corner glyph on physical keycaps */
+.vd-keycap__corner-icon {
+  position: absolute;
+  bottom: 9px;
+  width: 13px;
+  height: 13px;
+  opacity: 0.78;
+}
+
+.vd-keycap-group--hero .vd-keycap__corner-icon {
+  bottom: 10px;
+  width: 14px;
+  height: 14px;
+}
+
+.vd-keycap__corner-icon--left {
+  left: 8px;
+}
+
+.vd-keycap__corner-icon--right {
+  right: 8px;
+}
+
+/* ============================================================================
+ * Mouse Button Glyphs (inline + hero/physical — spec §6.8)
+ * ========================================================================== */
+.vd-keycap__inline-mouse {
+  flex-shrink: 0;
+  color: currentColor;
+}
+
+.vd-keycap__mouse-part {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1;
+  opacity: 0.45;
+}
+
+.vd-keycap__mouse-part--active {
+  fill: var(--vd-keycap-tone);
+  stroke: var(--vd-keycap-tone);
+  stroke-width: 0.8;
+}
+
+.vd-keycap-group--pressed .vd-keycap__mouse-part--active {
+  fill: #ffffff;
+  stroke: #ffffff;
+}
+
+.vd-keycap__mouse,
+:root[data-theme='dark'] .vd-keycap__mouse {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  min-height: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  background-color: transparent;
+  color: var(--app-subtle);
+  transition: transform 0.14s ease;
+}
+
+.vd-keycap__mouse-svg {
+  display: block;
+  width: 54px;
+  height: 66px;
+}
+
+.vd-keycap-group--hero .vd-keycap__mouse-svg {
+  width: 64px;
+  height: 78px;
+}
+
+.vd-keycap__mouse-body {
+  fill: var(--app-bg);
+  stroke: var(--app-subtle);
+}
+
+:root[data-theme='dark'] .vd-keycap__mouse-body {
+  fill: var(--app-surface-raised);
+  stroke: var(--app-muted);
+}
+
+.vd-keycap__mouse-line {
+  stroke: var(--app-border-strong);
+}
+
+.vd-keycap__mouse-target {
+  fill: var(--app-control);
+  stroke: var(--app-border-strong);
+  transition:
+    fill 0.14s ease,
+    stroke 0.14s ease;
+}
+
+.vd-keycap__mouse-target--active {
+  fill: var(--vd-keycap-tone-soft);
+  stroke: var(--vd-keycap-tone);
+}
+
+.vd-keycap-group--pressed .vd-keycap__mouse {
+  transform: scale(0.92) translateY(2px);
+}
+
+.vd-keycap-group--pressed .vd-keycap__mouse-target--active {
+  fill: var(--vd-keycap-tone);
+  stroke: var(--vd-keycap-tone);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .vd-keycap__pill,
+  .vd-keycap__mouse,
+  .vd-keycap__mouse-target {
+    transition: none;
+  }
+}

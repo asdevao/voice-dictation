@@ -1,0 +1,85 @@
+[package]
+name = "voice-dictation"
+version = "0.1.0"
+description = "VoiceDictation - Local Windows desktop voice input assistant"
+authors = ["VoiceDictation"]
+edition = "2021"
+rust-version = "1.80"
+
+[lib]
+name = "voice_dictation_lib"
+crate-type = ["staticlib", "cdylib", "rlib"]
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+tauri = { version = "2", features = ["tray-icon", "image-png"] }
+tauri-plugin-single-instance = "2"
+tauri-plugin-autostart = "2"
+tauri-plugin-opener = "2"
+tauri-plugin-dialog = "2"
+# Windows system notifications (toast with a button) for the microphone switch notice.
+tauri-plugin-notification = "2"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+thiserror = "2"
+tokio = { version = "1", features = ["full"] }
+rusqlite = { version = "0.44", features = ["bundled"] }
+windows = { version = "0.62", features = [
+    "Win32_Foundation",
+    "Win32_UI_WindowsAndMessaging",
+    "Win32_Networking_WinHttp",
+    "Win32_System_DataExchange",
+    "Win32_System_Memory",
+    "Win32_System_Ole",
+    "Win32_UI_Input_KeyboardAndMouse",
+    "Win32_System_Threading",
+    "Win32_Security",
+    "Win32_System_Com",
+    "Win32_System_Com_StructuredStorage",
+    "Win32_System_Variant",
+    "Win32_UI_Accessibility",
+    "Win32_Media_Audio",
+    "Win32_Graphics_Gdi",
+] }
+crossbeam-channel = "0.5"
+# Direct dependency: the `#[implement]` macro expands to `::windows_core::` paths.
+windows-core = "0.62"
+uuid = { version = "1", features = ["v4"] }
+chrono = { version = "0.4", features = ["clock"] }
+dirs = "6"
+tracing = "0.1"
+tracing-subscriber = { version = "0.3", features = ["env-filter", "fmt"] }
+
+# Audio capture / resampling / WAV encoding
+cpal = "0.18.2"
+rubato = "5.1.1"
+hound = "3.5.1"
+
+# Networking (streaming ASR WebSocket + OpenAI-compatible HTTP)
+tokio-tungstenite = { version = "0.30.0", features = ["native-tls"] }
+native-tls = "0.2"
+reqwest = { version = "0.13.5", default-features = false, features = ["native-tls", "json", "charset", "system-proxy"] }
+futures-util = { version = "0.3", default-features = false, features = ["std", "sink"] }
+async-trait = "0.1"
+url = "2"
+base64 = "0.22"
+
+# DOCX export (OOXML packaged as a zip archive)
+zip = { version = "2", default-features = false, features = ["deflate"] }
+
+[dev-dependencies]
+# `#[tokio::test(start_paused = true)]`: the coordinator tests run on a
+# simulated clock, so timeouts and backoff never slow the test run down.
+tokio = { version = "1", features = ["test-util"] }
+
+# Disable C/C++ debug records (-Z7) for third-party build-script dependencies
+# (such as libsqlite3-sys and vswhom-sys) so MSVC cl.exe does not hit D8050
+# ("failed to get command line into debug records") on Windows hosts where
+# process monitors or shell environments interfere with cl.exe debug records.
+[profile.dev.package."*"]
+debug = false
+
+[profile.dev.build-override]
+debug = false
