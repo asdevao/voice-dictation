@@ -568,7 +568,7 @@
   - 按这个顺序重写：简介和徽章、主窗口截图、功能（语音输入、工作台、应用）、界面预览、安装、快速开始和默认快捷键、需要自己准备的服务、工作原理、技术栈、从源码构建、开发与测试、项目结构、已知限制、文档、与原版软件的关系。
   - 去掉只对本机有意义的内容：“本机实测”的版本号、`run-real-machine.ps1` 的参数细节和它读取的本机项目路径、发布核对的过程记录。这些内容仍在 `MEMORY.md` 和本文件里。
   - 每条功能描述都对照了代码：单次录音上限在 `src-tauri/src/dictation.rs:432`（`max_duration_ms: 600_000`）；设置页各项名称在 `src/i18n/zh/settings.ts`；安装方式在 `src-tauri/tauri.conf.json`（`installMode` 为 `currentUser`，WebView2 缺失时下载安装程序）。
-- 截图（`docs/images/`，共 5 张）：`main-window.png`、`history.png`、`settings.png`、`recorder-dictate.png`、`recorder-translate.png`。在浏览器预览模式下用 Playwright 截取，设备缩放比例 2；录音条的两张裁掉了空白边。逐张查看过：没有布局问题，没有演示按钮，文字都是界面自己的示例数据。没有采用的截图：使用情况页（示例数据只有 1 天，图上几乎空白）、粘贴失败时的结果卡片。
+- 截图（`docs/images/`，共 6 张）：`main-window.png`、`history.png`、`settings.png`、`recorder-dictate.png`、`recorder-translate.png`、`recorder-result.png`（不能自动输入时显示的结果卡片）。在浏览器预览模式下用 Playwright 截取，设备缩放比例 2；录音条的两张裁掉了空白边。逐张查看过：没有布局问题，没有演示按钮，文字都是界面自己的示例数据。没有采用的截图：使用情况页（示例数据只有 1 天，图上几乎空白）。
 - 截图时遇到的问题：默认场景下结束录音后不显示结果卡片（粘贴成功就不显示），要得到结果卡片需要 `scenario=paste-fallback`；Playwright 自带的无界面浏览器在本机没有安装，脚本要把可执行文件路径指向 `%LOCALAPPDATA%` 下已有的 `chromium-1228`。
 - 核对：`pnpm lint` 退出码 0；`pnpm test` 119 项通过（含提交内容自查）；README 里的相对链接逐个确认文件或目录存在。
 - 没有做的事：仓库没有 `LICENSE` 文件，README 里没有写许可证，等用户决定用哪一种许可证。
