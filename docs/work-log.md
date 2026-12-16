@@ -578,3 +578,9 @@
   - 同时补上第 6 张截图 `recorder-result.png` 的引用（v1.0 提交时文件已经在 `docs/images/` 里，但 README 没有引用它）。
   - 访问 GitHub 时无界面浏览器直接打开会超时，要给浏览器指定本机代理 `--proxy-server=http://127.0.0.1:7890`（环境变量 `HTTPS_PROXY` 是同一个地址）。`page.screenshot` 按页面坐标裁剪会报 `Clipped area is either empty or outside the resulting image`，改用元素截图保存整张，再用 PIL 切开查看。
 - 第二次渲染检查后把界面预览改成各自独占一行（`README.md` v1.2）：历史记录宽 780、设置宽 560，两张录音条截图并排，结果卡片单独一行并加了说明文字。原因是并排表格里每张图只有约 390 像素宽，窗口截图里的文字看不清。
+
+## 2026-12-16：README 删除“与原版软件的关系”一节
+
+- 用户反馈（m03704）：“与原版软件的关系 这个就不要写了”。
+- 改动（`README.md` v1.3）：删除“与原版软件的关系”一节，其余内容不变。README 里不再出现原版软件的名称。
+- 规则：`AGENTS.md` 第 4 节的 README 规则补充“README 不设“与原版软件的关系”一节”，版本 v1.10；`MEMORY.md` 版本 v1.9。
