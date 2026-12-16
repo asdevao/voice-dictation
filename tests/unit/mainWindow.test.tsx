@@ -1849,4 +1849,83 @@ describe('OnboardingOverlay (3-step first-run flow)', () => {
     );
     expect(screen.getByLabelText('麦克风')).toHaveValue('mic-1');
   });
+
+  it('tells the backend that the guide is on screen, so hotkey starts are practice attempts', async () => {
+    vi.spyOn(bridge, 'listInputDevices').mockResolvedValue([
+      { id: 'mic-1', name: 'USB Mic', isDefault: true },
+    ]);
+    const activeSpy = vi.spyOn(bridge, 'setOnboardingActive').mockResolvedValue(undefined);
+    const settings: Settings = { ...createDefaultSettings(), onboardingCompleted: false };
+    const props = {
+      settings,
+      dictationState: createIdleDictationState('dictate'),
+      onUpdateSettings: vi.fn().mockResolvedValue(settings),
+      onComplete: vi.fn(),
+    };
+
+    const { rerender, unmount } = render(<OnboardingOverlay open={true} {...props} />);
+    await waitFor(() => {
+      expect(activeSpy).toHaveBeenCalledWith({ active: true });
+    });
+
+    // A closed guide (hidden or finished) gives the hotkey its normal meaning back.
+    rerender(<OnboardingOverlay open={false} {...props} />);
+    await waitFor(() => {
+      expect(activeSpy).toHaveBeenLastCalledWith({ active: false });
+    });
+
+    rerender(<OnboardingOverlay open={true} {...props} />);
+    await waitFor(() => {
+      expect(activeSpy).toHaveBeenLastCalledWith({ active: true });
+    });
+    unmount();
+    expect(activeSpy).toHaveBeenLastCalledWith({ active: false });
+  });
+
+  it('offers the skip button at step 1 after a microphone test heard no voice', async () => {
+    vi.spyOn(bridge, 'listInputDevices').mockResolvedValue([
+      { id: 'mic-1', name: 'USB Mic', isDefault: true },
+    ]);
+    vi.spyOn(bridge, 'setOnboardingActive').mockResolvedValue(undefined);
+    let listener: ((payload: MicTestUpdatePayload) => void) | null = null;
+    vi.spyOn(bridge, 'on').mockImplementation((eventName, handler) => {
+      if (eventName === 'mic-test:update') {
+        listener = handler as (payload: MicTestUpdatePayload) => void;
+      }
+      return () => {
+        listener = null;
+      };
+    });
+    vi.spyOn(bridge, 'startMicTest').mockResolvedValue(undefined);
+    const settings: Settings = { ...createDefaultSettings(), onboardingCompleted: false };
+    const onComplete = vi.fn();
+
+    render(
+      <OnboardingOverlay
+        open={true}
+        settings={settings}
+        dictationState={createIdleDictationState('dictate')}
+        onUpdateSettings={vi.fn().mockResolvedValue(settings)}
+        onComplete={onComplete}
+      />,
+    );
+
+    // Before a test ran, step 1 has no way around the microphone test.
+    await waitFor(() => {
+      expect(screen.getByTestId('mic-test-start-btn')).toBeInTheDocument();
+    });
+    expect(screen.queryByTestId('onboarding-skip-btn')).not.toBeInTheDocument();
+
+    fireEvent.click(screen.getByTestId('mic-test-start-btn'));
+    await waitFor(() => {
+      expect(listener).not.toBeNull();
+    });
+    act(() => {
+      listener?.({ state: 'noSignal', level: 0.1, elapsedMs: 6000, hasVoice: false, audioPath: null });
+    });
+
+    expect(screen.getByTestId('mic-test-no-voice')).toBeInTheDocument();
+    expect(screen.getByTestId('onboarding-next-btn')).toBeDisabled();
+    expect(screen.getByTestId('onboarding-skip-btn')).toHaveTextContent('跳过教程');
+  });
 });

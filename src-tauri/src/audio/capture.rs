@@ -752,8 +752,12 @@ const MIC_TEST_NO_VOICE_MS: u64 = 6_000;
 const MIC_TEST_TRAILING_SILENCE_MS: u64 = 1_500;
 const MIC_TEST_TICK: Duration = Duration::from_millis(20);
 const MIC_TEST_EMIT_INTERVAL: Duration = Duration::from_millis(50);
-/// Level above which a frame counts as voice.
-const MIC_TEST_VOICE_LEVEL: f32 = 0.05;
+/// Level above which a frame counts as voice: RMS 0.008 (about −42 dBFS), the
+/// voice threshold measured in the original guide. The first version used 0.05
+/// (−57 dBFS). That is below the noise floor of an ordinary notebook microphone
+/// (about −52 dBFS on the test machine), so silence counted as voice, the test
+/// ended as soon as it started and its playback held nothing but noise.
+const MIC_TEST_VOICE_LEVEL: f32 = 0.30;
 
 /// Emits `mic-test:update` payloads (wired to the Tauri event system).
 pub type MicTestEmitter = Arc<dyn Fn(MicTestUpdatePayload) + Send + Sync>;
@@ -1052,6 +1056,25 @@ mod tests {
             decide_mic_test(3_500, &tracker, false),
             MicTestDecision::Finish(MicTestState::Done)
         );
+    }
+
+    #[test]
+    fn microphone_noise_floor_is_not_voice() {
+        // Level 0.13 is the noise floor of the notebook microphone array the
+        // first version was tested with (about −52 dBFS per channel). It must
+        // neither start nor keep a test alive.
+        const NOISE_FLOOR: f32 = 0.13;
+        let mut tracker = VoiceTracker::default();
+        assert!(!tracker.observe(0, NOISE_FLOOR));
+        assert!(!tracker.observe(2_000, NOISE_FLOOR));
+        assert!(!tracker.ever_voice);
+        assert_eq!(
+            decide_mic_test(MIC_TEST_NO_VOICE_MS, &tracker, false),
+            MicTestDecision::Finish(MicTestState::NoSignal)
+        );
+        // Speech of a normal loudness (about −40 dBFS and above) passes.
+        assert!(tracker.observe(2_020, 0.34));
+        assert!(tracker.ever_voice);
     }
 
     #[test]

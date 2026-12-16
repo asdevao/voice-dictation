@@ -68,8 +68,13 @@ pub const ERROR_BUSY: &str = "dictationBusy";
 const VOICE_LEVEL: f32 = 0.05;
 /// Display gain applied to the normalized frame level before it reaches the UI.
 const LEVEL_GAIN: f32 = 4.0;
-/// A window of audio is "too quiet" when its peak stays below this level.
-const QUIET_LEVEL: f32 = 0.02;
+/// A window of audio is "too quiet" when its peak stays below this level
+/// (RMS 0.004, about −48 dBFS). The first version used 0.02 (−59 dBFS), which
+/// is below the noise floor of an ordinary notebook microphone (about −52 dBFS
+/// on the test machine), so the recorder never showed the quiet hint there.
+/// Quiet speech still stays above this level; only a lower value was ever
+/// reached by silence.
+const QUIET_LEVEL: f32 = 0.20;
 const QUIET_WINDOW: Duration = Duration::from_secs(3);
 const QUIET_AFTER: Duration = Duration::from_secs(5);
 /// Time the capture source gets to report `Stopped` after a cancel.
@@ -1089,17 +1094,29 @@ impl DictationCoordinator {
 /// Hotkey and tray entry point: toggles a session of `mode` using the current
 /// settings. Rejections (for example a running retry) are logged.
 ///
-/// While onboarding is active, hotkey starts use `DictationSource::Onboarding`
+/// While the guide is on screen, hotkey starts use `DictationSource::Onboarding`
 /// so the recorder overlay stays hidden and auto-paste is skipped while
 /// `dictation:state` still flows to the main window.
 pub fn toggle_from_external<R: Runtime>(app: &AppHandle<R>, mode: Mode) {
     let state = app.state::<AppState>();
     let settings = state.settings_snapshot();
-    let source = if state.is_onboarding_active() {
+    // The main window is only hidden, never closed, so a guide that is still
+    // open inside a hidden window must not change what the hotkey does.
+    let guide_on_screen = state.is_onboarding_active()
+        && app
+            .get_webview_window(crate::windows::WINDOW_MAIN)
+            .is_some_and(|window| window.is_visible().unwrap_or(false));
+    let source = if guide_on_screen {
         DictationSource::Onboarding
     } else {
         DictationSource::Hotkey
     };
+    tracing::debug!(
+        ?mode,
+        guide_on_screen,
+        onboarding_flag = state.is_onboarding_active(),
+        "Hotkey toggle received"
+    );
     let req = StartDictationReq {
         mode,
         context: None,
@@ -4190,6 +4207,49 @@ mod tests {
             (1000..=1300).contains(&items[0].duration_ms),
             "duration = {}",
             items[0].duration_ms
+        );
+    }
+
+    /// Pushes frames of one level for up to 7 seconds, or until the session ends.
+    async fn record_constant_level(h: &Harness, level: f32) {
+        h.start(&base_settings(), Mode::Dictate)
+            .expect("start accepted");
+        h.wait_recording().await;
+        for _ in 0..170 {
+            if !h.coordinator.is_busy() {
+                break;
+            }
+            let _ = h.audio.try_push_frame(1, level);
+            tokio::time::sleep(Duration::from_millis(40)).await;
+        }
+        let _ = h.coordinator.cancel();
+    }
+
+    #[tokio::test(start_paused = true)]
+    async fn the_quiet_hint_appears_when_only_the_microphone_noise_floor_arrives() {
+        // Level 0.13 is the noise floor of the notebook microphone array the
+        // first version was tested with (about −52 dBFS per channel). With the
+        // old threshold of 0.02 the hint could never appear on that machine.
+        let h = Harness::new();
+        record_constant_level(&h, 0.13).await;
+        assert!(
+            h.notifier.any_in_phase(DictationPhase::Recording, |state| {
+                state.hints.quiet_voice
+            }),
+            "the quiet hint was never published"
+        );
+    }
+
+    #[tokio::test(start_paused = true)]
+    async fn the_quiet_hint_stays_away_for_speech() {
+        // Level 0.3 is speech of about −42 dBFS with no transcript yet.
+        let h = Harness::new();
+        record_constant_level(&h, 0.3).await;
+        assert!(
+            !h.notifier.any_in_phase(DictationPhase::Recording, |state| {
+                state.hints.quiet_voice
+            }),
+            "the quiet hint was published during speech"
         );
     }
 

@@ -114,6 +114,12 @@ pub fn run() {
     let app_state = AppState::new(paths, db, loaded_settings, log_store);
 
     tauri::Builder::default()
+        // tao's default raw input registration makes Windows stop calling this
+        // process's own global keyboard hook while one of its windows has the
+        // focus (tauri-apps/wry#1761), so the dictation hotkeys were dead
+        // whenever the main window was in front. `Always` removes the
+        // registration; nothing in this application reads `DeviceEvent`s.
+        .device_event_filter(tauri::DeviceEventFilter::Always)
         .plugin(tauri_plugin_single_instance::init(|app, _args, _cwd| {
             tracing::info!("Second instance detected; focusing main window");
             let _ = windows::show_main_window(app, None);

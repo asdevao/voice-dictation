@@ -5,6 +5,7 @@ import {
   listInputDevices,
   openLanguagePicker,
   openSettings,
+  setOnboardingActive,
   startDictation,
   stopDictation,
 } from '../../../bridge';
@@ -41,6 +42,7 @@ export function OnboardingOverlay({
   const [refreshing, setRefreshing] = useState(true);
   const [selectedDeviceId, setSelectedDeviceId] = useState<string>(settings.inputDeviceId ?? '');
   const [micPassed, setMicPassed] = useState(false);
+  const [micTestFailed, setMicTestFailed] = useState(false);
   const [dictateText, setDictateText] = useState<string | null>(null);
   const [translateSource, setTranslateSource] = useState<string | null>(null);
   const [translateText, setTranslateText] = useState<string | null>(null);
@@ -83,6 +85,19 @@ export function OnboardingOverlay({
   // A dictation that was already running when this guide opened does not count
   // as a practice result; only a session started from here is shown.
   const [preexistingSessionId] = useState<string | null>(() => dictationState.sessionId);
+
+  // While the guide is on screen, a start from the hotkey is a practice like
+  // the button below: the recorder bar stays hidden and nothing is pasted
+  // into another program. The backend reads this flag on every hotkey start.
+  useEffect(() => {
+    if (!open) {
+      return;
+    }
+    void setOnboardingActive({ active: true }).catch(() => {});
+    return () => {
+      void setOnboardingActive({ active: false }).catch(() => {});
+    };
+  }, [open]);
 
   useEffect(() => {
     if (!open) {
@@ -218,8 +233,15 @@ export function OnboardingOverlay({
     }));
 
   const targetLangName = getLanguageDisplayName(settings.targetLanguage, lang);
-  // Without a microphone the test can never pass, so the guide must stay escapable.
-  const showSkip = step === 2 || (step === 1 && deviceError !== 'none');
+  // Without a microphone the test can never pass, and a test that heard no
+  // voice ends the same way: the guide must stay escapable in both cases.
+  const showSkip =
+    step === 2 || (step === 1 && !micPassed && (deviceError !== 'none' || micTestFailed));
+
+  const handleMicTestResult = (passed: boolean) => {
+    setMicPassed(passed);
+    setMicTestFailed(!passed);
+  };
 
   const stopPractice = async () => {
     if (isBusyPhase) {
@@ -413,7 +435,7 @@ export function OnboardingOverlay({
                     key={selectedDeviceId}
                     variant="onboarding"
                     deviceId={selectedDeviceId || null}
-                    onResult={setMicPassed}
+                    onResult={handleMicTestResult}
                   />
                 ) : null}
               </div>

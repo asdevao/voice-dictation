@@ -9,6 +9,7 @@ import {
 } from '../bridge';
 import { useI18n } from '../i18n';
 import type { MicTestUpdatePayload } from '../types/ipc';
+import { computePlaybackGain } from './micTestPlayback';
 import './MicTestPanel.css';
 
 export type MicTestPanelVariant = 'dialog' | 'onboarding';
@@ -101,6 +102,7 @@ export function MicTestPanel({
   const audioCtxRef = useRef<AudioContext | null>(null);
   const audioBufferRef = useRef<AudioBuffer | null>(null);
   const sourceNodeRef = useRef<AudioBufferSourceNode | null>(null);
+  const gainNodeRef = useRef<GainNode | null>(null);
   const playbackTimerRef = useRef<ReturnType<typeof setInterval> | null>(null);
   const playbackOffsetRef = useRef(0);
   const playbackStartCtxTimeRef = useRef(0);
@@ -128,6 +130,8 @@ export function MicTestPanel({
     stopPlaybackLoop();
     const node = sourceNodeRef.current;
     sourceNodeRef.current = null;
+    const gain = gainNodeRef.current;
+    gainNodeRef.current = null;
     if (node) {
       node.onended = null;
       try {
@@ -137,6 +141,13 @@ export function MicTestPanel({
       }
       try {
         node.disconnect();
+      } catch {
+        // Ignore disconnect errors during teardown.
+      }
+    }
+    if (gain) {
+      try {
+        gain.disconnect();
       } catch {
         // Ignore disconnect errors during teardown.
       }
@@ -427,8 +438,12 @@ export function MicTestPanel({
 
       const source = ctx.createBufferSource();
       source.buffer = buffer;
-      source.connect(ctx.destination);
+      const gain = ctx.createGain();
+      gain.gain.value = computePlaybackGain(buffer);
+      source.connect(gain);
+      gain.connect(ctx.destination);
       sourceNodeRef.current = source;
+      gainNodeRef.current = gain;
       playbackOffsetRef.current = startOffset;
       playbackStartCtxTimeRef.current = ctx.currentTime;
 

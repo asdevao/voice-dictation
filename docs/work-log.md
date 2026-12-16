@@ -584,3 +584,34 @@
 - 用户反馈（m03704）：“与原版软件的关系 这个就不要写了”。
 - 改动（`README.md` v1.3）：删除“与原版软件的关系”一节，其余内容不变。README 里不再出现原版软件的名称。
 - 规则：`AGENTS.md` 第 4 节的 README 规则补充“README 不设“与原版软件的关系”一节”，版本 v1.10；`MEMORY.md` 版本 v1.9。
+
+## 2026-12-16：引导界面里快捷键不生效、试听没有声音
+
+- 用户反馈（m03722）：“当前软件里面的引导界面感觉怪怪的。我按alt怎么都不生效。好像是必须要输入的时候按alt才会有效，你看看是否真的是如此。然后我录音后听录音的也是无声的。检查一下代码看看代码是否没有问题。”
+- 证据（本机日志和录音文件，2026-12-14 与 2026-12-15）：
+  - 日志里“看门狗”的记录：用户在设置窗口里操作时，程序自己查到有按键按下而钩子没有收到，例如 2026-12-14 15:10:49 `The global input hooks no longer receive key presses unseen_presses=4 unseen_vks=[0xA5, 0xA5, 0xA5, 0xA5] ms_since_last_callback=787`（`0xA5` 是右 Alt）。上午 09:10:43 起同类记录出现了 20 多次。
+  - 程序保存的 6 个录音文件（16 kHz、单声道）：峰值 −20.6 到 −30.4 dBFS，整段均方根 −40.3 到 −44.2 dBFS；每 250 毫秒的均方根在说话时约 −36 到 −45 dBFS，在停顿时约 −51 到 −58 dBFS。按原样回放时比满刻度低 20 到 30 dB，在笔记本扬声器上几乎听不到。
+  - 2026-12-14 15:10 前后日志里的录音设备是“立体声混音”（录的是电脑正在播放的声音，不是麦克风）；2026-12-15 的日志里是笔记本自带的麦克风阵列。
+- 原因一（快捷键）：Tauri 默认让窗口库为本进程登记原始输入（`RegisterRawInputDevices`，只带 `RIDEV_DEVNOTIFY`）。登记之后，只要键盘焦点在本程序自己的窗口上，Windows 就不调用本进程的 `WH_KEYBOARD_LL`。用户在主窗口或设置窗口里操作时，右 Alt 根本到不了钩子；引导页第 2 步要求用户在本程序窗口里按快捷键，所以永远走不下去。用户看到“光标在输入框里时才有效”，和这个机制相符（焦点在网页内容里的输入框上时条件不同），这一条没有单独验证，修复后不再相关。
+- 复现（探针程序 `vd-hotkey-probe.exe`，2026-12-16 11:24，按不同条件各按 4 次右 Alt）：
+  - 不登记原始输入：钩子收到 4 次。
+  - 按窗口库的默认方式登记，本进程的窗口有焦点：钩子收到 0 次。
+  - 取消登记（对应 Tauri 的 `DeviceEventFilter::Always`），本进程的窗口有焦点：钩子收到 4 次。
+  - 恢复默认登记，本进程的窗口有焦点：钩子收到 0 次；换成别的程序的窗口有焦点：钩子收到 4 次。
+  - 上游有同样的问题记录：tauri-apps/wry 第 1761 号。
+- 原因二（试听）：试音判断“有声音”的阈值是归一化电平 0.05（约 −57 dBFS），低于笔记本麦克风的底噪（约 −52 dBFS），所以静音也算有声音，试音不会以“没有收到声音”结束；回放又把录音直接连到输出端，没有做任何放大。
+- 原因三（引导标志）：前端只在引导打开时把引导标志置为真。主窗口的关闭按钮只是隐藏窗口，标志仍是真，此后在别的程序里按快捷键会被当成引导练习（不显示录音条、不粘贴）。
+- 改动：
+  - `src-tauri/src/lib.rs`：`tauri::Builder::default()` 之后加 `.device_event_filter(tauri::DeviceEventFilter::Always)`。本程序没有读取原始输入事件的地方。
+  - `src-tauri/src/dictation.rs`：`toggle_from_external` 只有在“引导标志为真并且主窗口可见”时才按引导练习处理；每次收到快捷键切换时写一行调试日志 `Hotkey toggle received`（带 `mode`、`guide_on_screen`、`onboarding_flag`）。`QUIET_LEVEL` 0.02 改为 0.20（约 −48 dBFS）。
+  - `src-tauri/src/audio/capture.rs`：`MIC_TEST_VOICE_LEVEL` 0.05 改为 0.30（约 −42 dBFS，与原版引导里量到的收音阈值一致）。
+  - `src/components/micTestPlayback.ts`（新文件）：`computePlaybackGain` 按录音峰值把回放归一到 0.7，最大放大 16 倍；`src/components/MicTestPanel.tsx` 回放时经过增益节点，暂停或停止时断开。
+  - `src/windows/main/components/OnboardingOverlay.tsx`：引导打开和关闭时调用 `set_onboarding_active`；第 1 步试音结果为“没有收到声音”时显示“跳过教程”按钮。
+  - 新增测试：Rust 3 项（底噪不算有声音；只有底噪时出现“声音有点轻”提示；正常说话的电平不出现该提示），前端单元测试 4 项（回放增益的计算和上限；回放经过增益节点；引导开关时通知后端；试音失败后出现跳过按钮）。
+- 复核（2026-12-16 11:44–11:54，最终代码）：`pnpm typecheck` 退出码 0；`pnpm lint` 退出码 0；`pnpm test` 123 项通过；`node scripts/run-e2e.mjs` 63 项通过；`cargo fmt --check` 退出码 0；`cargo clippy --all-targets -- -D warnings` 退出码 0；`cargo test` 320 项通过。`pnpm lint` 第一次没有通过：增益函数原本写在 `MicTestPanel.tsx` 里，规则 `react-refresh/only-export-components` 不允许组件文件导出函数，已移到单独的文件。
+- 安装包：`pnpm release:build` 退出码 0，`VoiceDictation_0.1.0_x64-setup.exe` 5,487,814 字节，SHA-256 `28789964ad9522fc6322cf4ef5883a97264bc77e6aa4405f5781f4b1c4f8bdb0`，构建文件的本机路径检查通过（16 个文件）。2026-12-16 11:55 静默安装到本机（安装程序退出码 0，安装前程序没有在运行）。
+- 没有验证的部分：
+  - 真机上“主窗口有焦点时按右 Alt”只做过探针程序的复现，没有在修复后的程序里用真实按键验证（自动化检查需要用户离开键盘 90 秒以上，结果补记在后面）。
+  - 说话试音、回放音量、“跳过教程”按钮需要用户在真机上试。
+  - `v0.1.0` 发布页上的安装包是修复之前的版本。
+- 文档：`AGENTS.md` v1.11（第 3 节新增三条规则）；`MEMORY.md` v1.10；`docs/design/architecture.md` v1.4（第 6 节）；`docs/design/ipc-contract.md` v1.7（`set_onboarding_active` 的生效条件，接口形状不变）。

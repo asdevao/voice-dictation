@@ -2,7 +2,7 @@
 
 | 项目 | 内容 |
 | --- | --- |
-| 文档版本 | v1.4（2026-12-13，通知类型新增 `defaultMicChanged`；v1.3 于 2026-12-13 新增 `hide_main_window`、`set_onboarding_active`、`read_mic_test_audio`）。v1.5（2026-12-13 07:16，撤销 v1.4 的 `defaultMicChanged` 通知条类型：需求 R44 是 Windows 系统通知，改为 Rust 直接发出，新增命令 `preview_microphone_switch_notification`）。v1.6（2026-12-13 08:30：`preview_microphone_switch_notification` 已由 Rust 实现，无参数，返回 `Promise<void>`） |
+| 文档版本 | v1.4（2026-12-13，通知类型新增 `defaultMicChanged`；v1.3 于 2026-12-13 新增 `hide_main_window`、`set_onboarding_active`、`read_mic_test_audio`）。v1.5（2026-12-13 07:16，撤销 v1.4 的 `defaultMicChanged` 通知条类型：需求 R44 是 Windows 系统通知，改为 Rust 直接发出，新增命令 `preview_microphone_switch_notification`）。v1.6（2026-12-13 08:30：`preview_microphone_switch_notification` 已由 Rust 实现，无参数，返回 `Promise<void>`）。v1.7（2026-12-16：`set_onboarding_active` 的生效条件补充为“标志为真并且主窗口可见”，接口形状不变） |
 | 状态 | 生效；改动必须同时改 Rust 命令与 `src/types/ipc.ts`，并更新本文件版本号 |
 | 适用 | 前端 `src/bridge/`、Rust `src-tauri/src/commands/`、浏览器模拟层 `src/bridge/mock/` |
 
@@ -135,7 +135,7 @@ interface DictationState {
 | 应用 | `get_app_info` | — | `AppInfo` | |
 | 应用 | `show_main_window` | `{ page: MainPage }` | — | 同时切换页面，发 `app:navigate` |
 | 应用 | `hide_main_window` | — | — | 隐藏主窗口到托盘，应用继续运行（v1.2 新增） |
-| 应用 | `set_onboarding_active` | `{ active: boolean }` | — | 新手引导期间置为 `true`：此后由快捷键触发的听写一律按 `source: 'onboarding'` 处理（不显示录音条窗口、不粘贴），仍照常发 `dictation:state`；引导结束或跳过时置为 `false`（v1.3 新增） |
+| 应用 | `set_onboarding_active` | `{ active: boolean }` | — | 新手引导期间置为 `true`：此后由快捷键触发的听写一律按 `source: 'onboarding'` 处理（不显示录音条窗口、不粘贴），仍照常发 `dictation:state`；引导结束或跳过时置为 `false`（v1.3 新增）。v1.7 补充：标志为 `true` 并且主窗口可见时才这样处理；主窗口被隐藏后（关闭按钮只是隐藏）按普通快捷键处理。接口形状不变 |
 | 应用 | `open_settings` | `{ tab: SettingsTab }` | — | 发 `settings:select-tab` |
 | 应用 | `hide_settings` | — | — | |
 | 应用 | `open_external_url` | `{ url }` | — | 只允许 http / https |

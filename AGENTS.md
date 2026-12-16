@@ -5,7 +5,8 @@
 | v1.0 | 2026-12-12 | 已被 v1.1 取代 |
 | v1.1 | 2026-12-13 | 已被 v1.2 取代 |
 | v1.2 | 2026-12-13 | 已被 v1.3 取代 |
-| v1.10 | 2026-12-16 | 生效；第 4 节补充 README 不设“与原版软件的关系”一节 |
+| v1.11 | 2026-12-16 | 生效；第 3 节新增“快捷键钩子与原始输入登记”“试听回放与收音阈值”两条规则 |
+| v1.10 | 2026-12-16 | 已被 v1.11 取代；第 4 节补充 README 不设“与原版软件的关系”一节 |
 | v1.9 | 2026-12-16 | 已被 v1.10 取代；第 4 节新增 README 的定位和写法 |
 | v1.8 | 2026-12-16 | 已被 v1.9 取代；第 5 节“发布核对”补充发布类型的规则 |
 | v1.7 | 2026-12-15 | 已被 v1.8 取代；第 5 节新增日志捕获测试的写法和发布核对 |
@@ -40,6 +41,9 @@
 - **无焦点悬浮窗**：`recorder` 与 `toast-notice` 窗口必须在 `tauri.conf.json` 中声明 `focusable: false`、`skipTaskbar: true`、`transparent: true`、`noRedirectionBitmap: true`，显示时绝不抢占目标输入窗口焦点；鼠标穿透通过前端上报交互矩形、Rust 端切换 `set_ignore_cursor_events` 实现。
 - **剪贴板安全**：自动粘贴前必须比对前台目标窗口句柄与提权状态，等待用户松开修饰键（不合成修饰键抬起），若存在无法安全备份的剪贴板格式不调用 `EmptyClipboard`，写入时附加 `ExcludeClipboardContentFromMonitorProcessing`、`CanIncludeInClipboardHistory` 与 `CanUploadToCloudClipboard = 0`，校验剪贴板序列号后再还原。
 - **Windows Crate 版本一致**：`src-tauri/Cargo.toml` 中 `windows` 锁定为 `0.62`（与 `tauri 2.13.0` / `tao` / `cpal` 一致），严禁引入 `0.101` 导致 `HWND` 类型冲突。
+- **快捷键钩子与原始输入登记**：`src-tauri/src/lib.rs` 里 `tauri::Builder::default()` 之后必须保留 `.device_event_filter(tauri::DeviceEventFilter::Always)`。Tauri 默认让窗口库为本进程登记原始输入，登记之后只要键盘焦点在本程序自己的窗口上，Windows 就不调用本进程的 `WH_KEYBOARD_LL`，用户在主窗口或设置窗口里操作时快捷键全部失效（2026-12-16 用探针程序在本机复现：默认登记时钩子收到 0 次，取消登记后 4 次全收到）。本程序不读取原始输入事件，不要改回默认值，也不要在别处调用 `RegisterRawInputDevices`。
+- **引导期间的快捷键**：`toggle_from_external` 只有在“引导标志为真且主窗口可见”时才把快捷键触发的听写当作引导练习；主窗口被关闭按钮隐藏后，引导标志可能仍为真，这时必须按普通快捷键处理。
+- **试听回放与收音阈值**：试听回放必须经过增益节点，增益按录音峰值归一到 0.7、最大 16 倍（`src/components/micTestPlayback.ts` 的 `computePlaybackGain`），不得把录音直接连到输出端；笔记本麦克风的底噪在归一化电平 0.10–0.13（归一化电平 =（dBFS + 60）/ 60，约 −54 到 −52 dBFS），所以判断“有声音”的阈值取 0.30（约 −42 dBFS，试音，`MIC_TEST_VOICE_LEVEL`）和 0.20（约 −48 dBFS，录音中的“声音有点轻”提示，`QUIET_LEVEL`），不得改回 0.05 或 0.02。
 - **ASR 多段拼接与尾静音**：实时流式语音识别建连前缓冲至少 10 秒音频，结束时排空重采样器并补发至少 600 ms 尾部静音（绝不发文本结束帧）；句中停顿 ≥ 2 秒时可能提前产出多条 `final` 片段，后端状态机必须按序累加拼接，不得用后一条覆盖前一条。
 
 ## 4. 目录、临时文件与文档管理

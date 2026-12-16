@@ -14,6 +14,7 @@ import {
 import { setLanguage } from '../../src/i18n';
 import { enCommon } from '../../src/i18n/en/common';
 import { zhCommon } from '../../src/i18n/zh/common';
+import { computePlaybackGain } from '../../src/components/micTestPlayback';
 import type { MicTestUpdatePayload } from '../../src/types/ipc';
 
 const PROHIBITED_BRAND_PATTERN = /网易|叭哥|有道|Bage|Youdao|NetEase/i;
@@ -29,6 +30,12 @@ interface MockSourceNode {
   stop: ReturnType<typeof vi.fn>;
 }
 
+interface MockGainNode {
+  gain: { value: number };
+  connect: ReturnType<typeof vi.fn>;
+  disconnect: ReturnType<typeof vi.fn>;
+}
+
 interface MockAudioContextHandle {
   instances: Array<{
     state: AudioContextState;
@@ -36,24 +43,34 @@ interface MockAudioContextHandle {
     destination: object;
     decodeAudioData: ReturnType<typeof vi.fn>;
     createBufferSource: ReturnType<typeof vi.fn>;
+    createGain: ReturnType<typeof vi.fn>;
     resume: ReturnType<typeof vi.fn>;
     close: ReturnType<typeof vi.fn>;
   }>;
   sources: MockSourceNode[];
+  gainNodes: MockGainNode[];
   restore: () => void;
 }
 
-function installMockAudioContext(duration = 3.2): MockAudioContextHandle {
+function installMockAudioContext(duration = 3.2, peak = 0.5): MockAudioContextHandle {
   const original = window.AudioContext;
   const instances: MockAudioContextHandle['instances'] = [];
   const sources: MockSourceNode[] = [];
+  const gainNodes: MockGainNode[] = [];
 
   class FakeAudioContext {
     state: AudioContextState = 'running';
     currentTime = 0;
     destination = {};
 
-    decodeAudioData = vi.fn(async () => ({ duration }) as AudioBuffer);
+    decodeAudioData = vi.fn(
+      async () =>
+        ({
+          duration,
+          numberOfChannels: 1,
+          getChannelData: () => new Float32Array([peak, -peak]),
+        }) as unknown as AudioBuffer,
+    );
     resume = vi.fn(async () => {
       this.state = 'running';
     });
@@ -72,6 +89,15 @@ function installMockAudioContext(duration = 3.2): MockAudioContextHandle {
       sources.push(node);
       return node;
     });
+    createGain = vi.fn(() => {
+      const node: MockGainNode = {
+        gain: { value: 1 },
+        connect: vi.fn(),
+        disconnect: vi.fn(),
+      };
+      gainNodes.push(node);
+      return node;
+    });
 
     constructor() {
       instances.push(this);
@@ -87,6 +113,7 @@ function installMockAudioContext(duration = 3.2): MockAudioContextHandle {
   return {
     instances,
     sources,
+    gainNodes,
     restore: () => {
       if (original === undefined) {
         Reflect.deleteProperty(window, 'AudioContext');
@@ -478,6 +505,72 @@ describe('Shared foundation components (lane F4)', () => {
 
         unmount();
         expect(unlisten).toHaveBeenCalledTimes(1);
+        expect(audioMock.instances[0]?.close).toHaveBeenCalledTimes(1);
+      } finally {
+        audioMock.restore();
+      }
+    });
+
+    it('normalises the playback gain and limits the boost', () => {
+      const buffer = (
+        ...channels: number[][]
+      ): Pick<AudioBuffer, 'numberOfChannels' | 'getChannelData'> => ({
+        numberOfChannels: channels.length,
+        getChannelData: (index: number) => new Float32Array(channels[index] ?? []),
+      });
+
+      // A loud recording (peak 0.5 = −6 dBFS) is only raised to −3 dBFS.
+      expect(computePlaybackGain(buffer([0.5, -0.2]))).toBeCloseTo(1.4);
+      // The loudest channel decides, so a silent channel cannot cause a huge boost.
+      expect(computePlaybackGain(buffer([0.01], [0.5]))).toBeCloseTo(1.4);
+      // A quiet notebook recording (peak 0.03 = −30 dBFS) gets the largest boost, 16.
+      expect(computePlaybackGain(buffer([0.03, 0.01]))).toBeCloseTo(16);
+      // Nearly silence is never turned into loud noise, and pure silence is not boosted.
+      expect(computePlaybackGain(buffer([0.001]))).toBeCloseTo(16);
+      expect(computePlaybackGain(buffer([0, 0]))).toBe(1);
+    });
+
+    it('plays a quiet recording through a gain node that is removed again', async () => {
+      const audioMock = installMockAudioContext(3.2, 0.03);
+      const { emit } = setupBridgeMocks();
+
+      try {
+        const { unmount } = render(<MicTestPanel deviceId="mic-usb-1" />);
+
+        fireEvent.click(screen.getByTestId('mic-test-start-btn'));
+        emit({
+          state: 'recording',
+          level: 0.4,
+          elapsedMs: 1000,
+          hasVoice: true,
+          audioPath: null,
+        });
+        emit({
+          state: 'done',
+          level: 0,
+          elapsedMs: 2000,
+          hasVoice: true,
+          audioPath: 'C:\\Temp\\mic-test.wav',
+        });
+
+        const playBtn = await screen.findByTestId('mic-test-play-btn');
+        await waitFor(() => {
+          expect(playBtn).toBeEnabled();
+        });
+        fireEvent.click(playBtn);
+        await waitFor(() => {
+          expect(audioMock.sources).toHaveLength(1);
+        });
+
+        const gain = audioMock.gainNodes[0];
+        expect(gain?.gain.value).toBeCloseTo(16);
+        expect(audioMock.sources[0]?.connect).toHaveBeenCalledWith(gain);
+        expect(gain?.connect).toHaveBeenCalledWith(audioMock.instances[0]?.destination);
+
+        // Pause takes the gain node out of the graph together with the source.
+        fireEvent.click(playBtn);
+        expect(gain?.disconnect).toHaveBeenCalledTimes(1);
+        unmount();
         expect(audioMock.instances[0]?.close).toHaveBeenCalledTimes(1);
       } finally {
         audioMock.restore();
