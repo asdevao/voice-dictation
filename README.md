@@ -1,8 +1,11 @@
 # VoiceDictation（Windows 语音输入工具）
 
+**下载安装包：[VoiceDictation_0.1.0_x64-setup.exe](https://github.com/asdevao/voice-dictation/releases/download/v0.1.0/VoiceDictation_0.1.0_x64-setup.exe)**（Windows 10 / 11 x64，约 5.5 MB，只为当前用户安装，没有数字签名）。发布说明和校验值见 [v0.1.0 发布页](https://github.com/asdevao/voice-dictation/releases/tag/v0.1.0)。
+
 | 版本 | 日期 | 状态 |
 | --- | --- | --- |
-| v0.7 | 2026-12-15 | 草稿；第 2 节更新真机运行情况并加发布页地址，第 8 节新增发布用构建命令 |
+| v0.8 | 2026-12-16 | 草稿；开头新增安装包下载链接，第 2 节写明 `v0.1.0` 已改为正式发布 |
+| v0.7 | 2026-12-15 | 已被 v0.8 取代；第 2 节更新真机运行情况并加发布页地址，第 8 节新增发布用构建命令 |
 | v0.6 | 2026-12-15 | 已被 v0.7 取代 |
 | v0.5 | 2026-12-15 | 已被 v0.6 取代 |
 | v0.4 | 2026-12-15 | 已被 v0.5 取代 |
@@ -23,11 +26,11 @@ Windows 桌面语音输入工具，个人自用。
 - 语音识别和文字润色使用用户自己配置的服务（见第 9 节），配置保存在本机，仓库里没有任何服务地址或密钥；
 - 不包含账号、计费、在线更新、手机版下载入口和桌宠。
 
-## 2. 当前状态（2026-12-15）
+## 2. 当前状态（2026-12-16）
 
 - 设计文档、前端代码、Rust 侧代码已经写完；对照清单列出的 49 条界面偏差已全部修改（2026-12-13，见 `docs/design/ui-parity-review-2026-12-13.md` 第 5 节）。
 - 浏览器环境下的检查已通过：类型检查、代码规范检查、单元测试（2026-12-15：11 个文件 119 项）、端到端测试（63 项）全部通过；截图逐张查看的记录在 `docs/verification/browser-acceptance-2026-12-13.md`。
-- 安装包已发布在 GitHub 发布页：`https://github.com/asdevao/voice-dictation/releases/tag/v0.1.0`（预发布版本，没有数字签名）。
+- 安装包已发布在 GitHub 发布页：`https://github.com/asdevao/voice-dictation/releases/tag/v0.1.0`（正式版本，没有数字签名）。
 - 真机运行情况（2026-12-14）：安装后的程序启动正常，主窗口、托盘和全局快捷键触发录音在真实桌面上观察到。当时选错了录音设备，**识别结果和自动粘贴还没有在真实桌面上验证过**。
 - 真机验收的步骤和通过标准在 `docs/verification/real-machine-test-plan.md`，还没有逐项执行。
 - 开发过程中每个批次做了什么、验证结果如何，记录在 `docs/work-log.md`。
