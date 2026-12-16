@@ -559,3 +559,16 @@
 - 提交 `56fe7ab` “docs: v0.1.0 is a full release; add the installer download link to the README” 已推送。首页正文顶部已显示 README 里的安装包下载链接。
 - 本机用浏览器渲染页面：Playwright 1.66 自带的无界面浏览器没有安装，`channel: 'msedge'` 启动后立即退出；可用的做法与 `playwright.config.ts` 相同，把可执行文件路径指向 `ms-playwright/chromium-1228/chrome-win64/chrome.exe`（在 `%LOCALAPPDATA%` 下）。
 - 没有改动：安装包文件、标签指向的提交、仓库历史。
+
+## 2026-12-16：README 改写为项目介绍文档
+
+- 用户反馈（m03301）：“现在的readme.md文档不太像一个仓库的文档。一点也不专业你能不能更新的专业一点。版本这种就别放在上面了专注功能”。
+- 改法（`README.md` v1.0）：
+  - 删除顶部的版本表，文末只保留一行文档版本。
+  - 按这个顺序重写：简介和徽章、主窗口截图、功能（语音输入、工作台、应用）、界面预览、安装、快速开始和默认快捷键、需要自己准备的服务、工作原理、技术栈、从源码构建、开发与测试、项目结构、已知限制、文档、与原版软件的关系。
+  - 去掉只对本机有意义的内容：“本机实测”的版本号、`run-real-machine.ps1` 的参数细节和它读取的本机项目路径、发布核对的过程记录。这些内容仍在 `MEMORY.md` 和本文件里。
+  - 每条功能描述都对照了代码：单次录音上限在 `src-tauri/src/dictation.rs:432`（`max_duration_ms: 600_000`）；设置页各项名称在 `src/i18n/zh/settings.ts`；安装方式在 `src-tauri/tauri.conf.json`（`installMode` 为 `currentUser`，WebView2 缺失时下载安装程序）。
+- 截图（`docs/images/`，共 5 张）：`main-window.png`、`history.png`、`settings.png`、`recorder-dictate.png`、`recorder-translate.png`。在浏览器预览模式下用 Playwright 截取，设备缩放比例 2；录音条的两张裁掉了空白边。逐张查看过：没有布局问题，没有演示按钮，文字都是界面自己的示例数据。没有采用的截图：使用情况页（示例数据只有 1 天，图上几乎空白）、粘贴失败时的结果卡片。
+- 截图时遇到的问题：默认场景下结束录音后不显示结果卡片（粘贴成功就不显示），要得到结果卡片需要 `scenario=paste-fallback`；Playwright 自带的无界面浏览器在本机没有安装，脚本要把可执行文件路径指向 `%LOCALAPPDATA%` 下已有的 `chromium-1228`。
+- 核对：`pnpm lint` 退出码 0；`pnpm test` 119 项通过（含提交内容自查）；README 里的相对链接逐个确认文件或目录存在。
+- 没有做的事：仓库没有 `LICENSE` 文件，README 里没有写许可证，等用户决定用哪一种许可证。
