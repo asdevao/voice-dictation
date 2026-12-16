@@ -547,10 +547,15 @@
 
 - 用户反馈（m03221）：仓库首页上看不到安装包，只看到一个标签。
 - 原因：`v0.1.0` 发布时被标记成了预发布。GitHub 仓库首页右侧只列出“最新的正式发布”，最新发布的定义是最近的非预发布、非草稿发布（GitHub 文档 “Get the latest release”：<https://docs.github.com/en/rest/releases/releases#get-the-latest-release>）。所以首页右侧的 Releases 一栏是空的，顶部的 Tags 里能看到 `v0.1.0`。
-- 证据：以未登录状态抓取仓库首页的页面文字（保存在会话临时目录），其中只有导航文字 “Releases”，没有任何发布标题，也没有 “Pre-release” 字样；页面里出现的 `v0.1.0` 只来自 README 正文。
+- 证据：
+  - 接口在改动前返回该发布的 `prerelease` 为真；GitHub 文档把“最新发布”定义为最近的非预发布、非草稿发布。
+  - 改动后（09:16）用浏览器无界面模式、未登录状态打开仓库首页，右侧一栏显示 “Releases 1 · VoiceDictation v0.1.0 · Latest”。对照组 `tauri-apps/plugins-workspace` 的首页是 “Releases 2,196 · window-state-js v2.5.1 · Latest + 2,195 releases”，结构相同。
+  - 局限：改动前没有留下浏览器渲染的页面。当时只抓取了未登录状态的页面源码，里面只有 “Releases” 一词。这一栏的内容是浏览器执行脚本后才填入的，改动后的页面源码同样不含发布标题，所以只凭页面源码不能判断首页是否显示发布。
 - 处理（用户选择“改为正式发布并加下载入口”）：
   - 通过接口把发布 `482972513` 改为正式发布（`prerelease` 为假，`make_latest` 为 `true`），名称由 `VoiceDictation v0.1.0 预发布版` 改为 `VoiceDictation v0.1.0`；发布说明里“这是预发布版本，真机验收还没有完成”改为“真机验收还没有完成：全局快捷键、识别结果和自动粘贴这些功能的完整验收还没有逐项执行”。附件没有改动。
   - 核对：接口返回 `prerelease` 为假、`draft` 为假、正文与本地文件逐字一致、附件 2 个；`releases/latest` 返回 `v0.1.0`。
   - `README.md` v0.8：标题下新增安装包下载链接和发布页链接；第 2 节的“预发布版本”改为“正式版本”。
   - `MEMORY.md` v1.7、`AGENTS.md` v1.8：记录原因和规则（以后发布默认用正式发布，没有完成的验收项写进发布说明）。
+- 提交 `56fe7ab` “docs: v0.1.0 is a full release; add the installer download link to the README” 已推送。首页正文顶部已显示 README 里的安装包下载链接。
+- 本机用浏览器渲染页面：Playwright 1.66 自带的无界面浏览器没有安装，`channel: 'msedge'` 启动后立即退出；可用的做法与 `playwright.config.ts` 相同，把可执行文件路径指向 `ms-playwright/chromium-1228/chrome-win64/chrome.exe`（在 `%LOCALAPPDATA%` 下）。
 - 没有改动：安装包文件、标签指向的提交、仓库历史。
